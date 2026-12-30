@@ -4,3 +4,7 @@ node_modules/
 *.log
 serambi-backup-*.json
 .DS_Store
+
+# Generated standalone preview
+preview/v0.7-header/asset-data.js
+preview/Serambi_v0.7_Header_Offline.html

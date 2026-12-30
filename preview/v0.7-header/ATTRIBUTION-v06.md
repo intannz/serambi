@@ -1,0 +1,31 @@
+# Atribusi aset
+
+## Azan
+- Judul: Muslim calling to prayer.ogg
+- Pembuat/uploader: Aishatu98
+- Tanggal karya: 15 Juli 2026
+- Sumber: https://commons.wikimedia.org/wiki/File:Muslim_calling_to_prayer.ogg
+- Lisensi: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+- Perubahan: transkode Ogg Vorbis ke MP3 mono, penyesuaian volume +8 dB dengan limiter; tidak memotong isi bacaan.
+- File: assets/azan.mp3.
+- Deskripsi sumber adalah rekaman panggilan salat. Bukan klaim berasal dari masjid Indonesia.
+
+## Takbir Idulfitri
+- Judul: Takbeerat of Eid al-Fitr 1434 AH at the Mosque of Epinay-Sur-Seine - 8 August 2013.webm
+- Pembuat: Faculté d'islamologie De Paris FSIP
+- Sumber: https://commons.wikimedia.org/wiki/File:Takbeerat_of_Eid_al-Fitr_1434_AH_at_the_Mosque_of_Epinay-Sur-Seine_-_8_August_2013.webm
+- Lisensi: CC BY 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+- Pada halaman sumber, lisensi YouTube terdahulu dikonfirmasi oleh YouTubeReviewBot tanggal 13 Februari 2020.
+- Perubahan: ekstraksi trek audio dari WebM; konversi MP3 mono dan volume -7 dB. Tidak memotong isi bacaan.
+- File: assets/takbir.mp3.
+- Atribusi tidak menyiratkan dukungan pembuat terhadap Serambi.
+
+## Ambience dan visual
+- assets/pagi.mp3, pasar.mp3, malam.mp3: suara generatif orisinal dari Sound, dibagi menjadi tiga bagian 8 detik, level disesuaikan dan fade singkat pada ujung. Prompt meminta ambience tanpa musik, nyanyian, atau ujaran yang dapat dimengerti. Tidak menggunakan sumber audio pihak ketiga lain.
+- Model, kode renderer, UI, tekstur prosedural: orisinal Serambi, bukan ekstrak dari Bola Kampung atau game lain.
+- Preview adalah render aktual geometri dari prototipe, bukan mockup ImageGen.
+
+## Identitas dan konten
+- logo.webp dan favicon.png diambil sebagai potongan aset desain "Header Logo Serambi Hijau Minimalis.png" yang disetujui pemilik proyek; tidak menggunakan logo Canva lama.
+- Kumpulan bacaan diadaptasi dari RamadhanChallange milik pemilik proyek; belum menjalani kajian sanad/rujukan tambahan. 
+- MyQuran digunakan sebagai API jadwal; tidak membundel data jadwal API dalam repositori.
