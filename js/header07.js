@@ -210,6 +210,13 @@ function intent(n,p){
  if(p===2||p===3){if(n.kid)return variation<.08?porch("chat"):field();if(n.vendor)return selling();if(!ram&&p===3&&i>=10&&i<16&&variation>.3)return meals("eat");if(p===3&&i>=24&&i<27)return at(2.05+(i%3)*.8,-11.6,"read",Math.PI,"read"+i);return variation<.23?porch("sweep"):variation<.40?porch("water"):variation<.57?porch("chat"):variation<.91?walk():inside()}
  if(p===4){if(ram&&m>=b[5]-20){if(i<16)return meals(i<4&&m<b[5]-6?"prepare":"waitmeal");if(n.vendor&&m<b[5]-4)return selling();return i%3===0?walk():porch("chat")}
   if(n.vendor)return selling();if(n.kid)return i<8&&m<b[5]-25?field():inside();if(i>=10&&i<20&&variation>.13)return buying();return variation<.57?walk():inside()}
+ if(!ram&&!festival&&[4,5,6,7].includes(p)){
+  // Ordinary dinners follow individual clock-based routines, not the Maghrib call.
+  let dinnerStart=1080+Math.floor(noise(i,73)*105),dinnerEnd=dinnerStart+18+Math.floor(noise(i,74)*17);
+  if(p===5&&i%3===0&&m<b[5]+18)return mosque();
+  if(i<16&&!n.kid&&i%3!==1&&m>=dinnerStart&&m<dinnerEnd&&!(p===6&&i<14&&m<b[6]+35))return meals(i%4===0?"drink":"eat");
+  if(p===5)return n.kid?inside():variation<.35?walk():variation<.55?porch("chat"):inside();
+ }
  if(p===5){if(i<16){if(!eatingAllowed())return meals("waitmeal");let since=m-b[5];return since<2+offset*.5?meals("waitmeal"):since<27+offset?meals(i%4===0?"drink":"eat"):since<43+offset?meals("chat"):inside()}return i<24&&m<b[5]+20?walk():inside()}
  if(p===6){let since=m-b[6];if(i<(ram?24:14)&&since<100+offset){let start=3+Math.floor(noise(i,15)*24);if(since<start){let z=5-(i%12)*1.1,lane=i<12?-1:1;return at(roadX(z)+lane*1.1,z,"stroll",Math.PI,"gather"+i)}return mosque()}return i<28&&since<42?walk():inside()}
  if(p===7)return i%9===0&&m<b[7]+15?walk():inside();
