@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');require('../js/calendar.js');const C=globalThis.SerambiCalendar;
+assert.deepEqual(C.resolve({ramadanStart:'2027-02-08',ramadanDays:30,eidDate:''}),C.KHGT);
+assert.equal(C.resolve({ramadanStart:'2027-02-09',ramadanDays:30,eidDate:'2027-03-10'}).calendarMode,'manual');
+assert.equal(C.resolve({calendarMode:'khgt',eidDate:'2027-03-12'}).eidDate,'2027-03-08');
+assert.equal(C.resolve({calendarMode:'manual',ramadanStart:'2027-02-09',ramadanDays:30,eidDate:''}).eidDate,'');
+const row=d=>({date:d,maghrib:'18:05',subuh:'04:40'});
+for(const [d,m,w] of [['2027-03-08',1084,false],['2027-03-08',1085,true],['2027-03-09',0,true],['2027-03-09',279,true],['2027-03-09',280,false],['2027-03-09',1085,false],['2027-03-10',0,false]])assert.equal(C.isTakbir(C.KHGT,d,m,row(d)),w,d+' '+m);
+assert.equal(C.isTakbir(C.KHGT,'2027-03-08',1085,null),false);
+assert.equal(C.isTakbir(C.KHGT,'2027-03-09',50,row('2027-03-08')),false);
+assert.equal(C.isTakbir({calendarMode:'manual',eidDate:'2027-03-11'},'2027-03-11',1085,row('2027-03-11')),true);
+console.log('PASS: KHGT, legacy defaults/manual, override, sunset/dawn boundaries, no schedule=no takbir');

@@ -12,7 +12,7 @@ function mock(page,extra={}){
  const doc={body:new El(),getElementById:id=>ids[id]||null,createElement:t=>t==="canvas"?require("@napi-rs/canvas").createCanvas(1,1):new El(t),addEventListener(){},querySelectorAll:q=>q==="#phases button"?ids.phases?.children||[]:[],hidden:false};
  doc.body.dataset={page};let apiCalls=0;
  const ctx={document:doc,console,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))},setInterval(){},setTimeout(){},requestAnimationFrame:cb=>raf.push(cb),URLSearchParams,location:{protocol:"http:",search:extra.dev?"?dev=1":""},AbortSignal,fetch:async u=>{apiCalls++;if(extra.offline)throw Error("offline");const t=u.match(/(\d{4})\/(\d{2})$/);return {ok:true,json:async()=>({status:true,data:{jadwal:[{date:t[1]+"-"+t[2]+"-01",imsak:"04:30",subuh:"04:40",dzuhur:"12:00",ashar:"15:20",maghrib:"18:00",isya:"19:10"},{date:t[1]+"-"+t[2]+"-02",imsak:"04:30",subuh:"25:40",dzuhur:"12:00",ashar:"15:20",maghrib:"18:00",isya:"19:10"}]}})}},Option:class extends El{constructor(text,value){super("option");this.value=value;this.textContent=text}},Audio:class{constructor(src){this.src=src;tracks.push(this)}play(){return Promise.resolve()}pause(){}},addEventListener(){},dispatchEvent(){},Event,confirm:()=>true,alert(){},Date,URL,Blob};
- ctx.window=ctx;vm.createContext(ctx);vm.runInContext(read("js/app.js"),ctx);return {ctx,ids,get calls(){return apiCalls}}
+ ctx.window=ctx;vm.createContext(ctx);vm.runInContext(read("js/calendar.js"),ctx);vm.runInContext(read("js/app.js"),ctx);return {ctx,ids,get calls(){return apiCalls}}
 }
 (async()=>{
  const {ctx,ids}=mock("ibadah");const S=ctx.Serambi;let d=S.today();
@@ -22,12 +22,5 @@ function mock(page,extra={}){
  const r=await S.schedule("2027-02");assert.equal(r.rows.length,1);const offline=mock("tentang",{offline:true});assert.equal((await offline.ctx.Serambi.schedule("2027-02")).rows.length,1);assert.equal((await offline.ctx.Serambi.schedule("2027-03")).rows.length,0);
  const zak=mock("zakat");zak.ids.goldPrice.value=1000000;zak.ids.income.value=10000000;zak.ids.otherIncome.value=0;zak.ids.zakatType.value="income";zak.ids.zakatForm.onsubmit({preventDefault(){}});assert.match(zak.ids.zakatAmount.textContent,/250.000/);
  zak.ids.zakatType.value="gold";zak.ids.goldGrams.value=100;zak.ids.haul.checked=true;zak.ids.zakatForm.onsubmit({preventDefault(){}});assert.match(zak.ids.zakatAmount.textContent,/2.500.000/);
- const home=mock("index",{dev:true});vm.runInContext(read("js/village.js"),home.ctx);await Promise.resolve();await Promise.resolve();
- home.ids.phases.children[5].onclick();assert.equal(home.ids.phaseName.textContent,"Maghrib");
- home.ids.testAdhan.onclick();home.ids.testAdhan.onclick();assert.equal(tracks.filter(a=>a.src.endsWith("/azan.mp3")).length,2);
- home.ids.eid.onclick();assert.match(home.ids.phaseName.textContent,/Idulfitri/);assert.equal(tracks.filter(a=>a.src.endsWith("/takbir.mp3")).length,1);
- // Render one actual canvas frame using native Canvas implementation.
- home.ids.eid.onclick();home.ids.phases.children[5].onclick();raf.shift()(1000);const img=home.ids.scene.toBuffer("image/png");assert.ok(img.length>10000);
- if(process.env.SERAMBI_RENDER)fs.writeFileSync(process.env.SERAMBI_RENDER,img);
- console.log("PASS: progress, persistence, Quran, backup normalization, mock API validation/cache, zakat, village phase/audio trigger mocks, actual Canvas frame");
+ console.log("PASS: progress, persistence, Quran, backup normalization, mock API validation/cache, zakat");
 })().catch(e=>{console.error(e);process.exitCode=1});

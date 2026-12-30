@@ -29,3 +29,6 @@
 - logo.webp dan favicon.png diambil sebagai potongan aset desain "Header Logo Serambi Hijau Minimalis.png" yang disetujui pemilik proyek; tidak menggunakan logo Canva lama.
 - Kumpulan bacaan diadaptasi dari RamadhanChallange milik pemilik proyek; belum menjalani kajian sanad/rujukan tambahan. 
 - MyQuran digunakan sebagai API jadwal; tidak membundel data jadwal API dalam repositori.
+
+## Header v0.7
+Lihat preview/v0.7-header/README.md dan vendor/LICENSE-three.txt (MIT). Rumah GLB orisinal, logo pintu dari kit branding yang disetujui, fallback tangkapan render aktual versi checkpoint. Audio sama dengan v0.6.

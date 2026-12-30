@@ -27,3 +27,10 @@ Lihat [ATTRIBUTION.md](ATTRIBUTION.md). Sumber fitur dan bacaan: [RamadhanChalla
 
 ## Pengujian
 Lihat [TESTING.md](TESTING.md) untuk hasil dan keterbatasan pengujian aktual.
+
+## v0.7 — Living Diorama
+Beranda memakai header Three.js r128 dengan kamera tetap, 8 fase dan aktivitas warga. Pengunjung memakai jam WIB dan jadwal MyQuran; `index.html?dev=1` membuka kontrol uji. Buka `index.html` langsung tanpa Live Server; model tersemat di `js/header07-offline.js` hanya dimuat lewat file://. Website HTTP memuat GLB asli. Jika perangkat tidak mendukung WebGL, fallback statis tetap tersedia. Seluruh 11 halaman dan penyimpanan lokal v0.6 dipertahankan.
+
+Kalender default: [KHGT Muhammadiyah 1448 H](https://khgt.muhammadiyah.or.id/kalendar-hijriah?year=1448), 1 Ramadan 8 Februari 2027, 29 hari, 1 Syawal 9 Maret 2027. Takbiran mulai Maghrib 8 Maret hingga Subuh 9 Maret, memakai jadwal kota terverifikasi; tidak ada prediksi tahun berikutnya. Pengaturan manual dapat dipakai untuk keputusan lain. Backup v2 tetap kompatibel; default lama dimigrasikan, penyesuaian tanggal lama dipertahankan.
+
+Checkpoint preview berada di `preview/v0.7-header/`; aset biner dan vendor dipakai bersama oleh beranda.
