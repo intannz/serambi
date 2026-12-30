@@ -1,34 +1,25 @@
-# Catatan pengujian v0.6
+# Pengujian header Serambi
 
-Pengujian dilakukan 30 Desember 2026.
+Tanggal pengujian: 30 Desember 2026. Browser Chromium headless dengan SwiftShader (bukan GPU fisik), viewport desktop dan 390 × 844. Source baseline: commit 7033713af6d552edc9865a9c14e68ab9543e9481.
 
-| Pemeriksaan | Hasil |
-| --- | --- |
-| Sintaks semua JavaScript dan skrip pengujian (Node --check) | Lulus |
-| 11 HTML, ID unik, seluruh tautan dan aset lokal tersedia | Lulus (pemeriksaan statis) |
-| Progres ibadah, penyimpanan antarpanggilan dengan storage tiruan, target halaman, pemilihan juz | Lulus (Node VM) |
-| Validasi dan migrasi payload JSON cadangan | Lulus (Node VM); dialog unduh/unggah browser belum teruji |
-| Jadwal: data mock valid/tidak valid dan cache saat offline | Lulus (Node VM) |
-| Kalkulator pendapatan dan emas, termasuk haul | Lulus (Node VM) |
-| Pergantian fase Maghrib dan malam Idulfitri, pengulangan pemicu azan | Lulus (Node VM, objek Audio tiruan; bukan pemutaran nyata) |
-| Render satu frame 3D desa di fase Maghrib | Lulus (native Canvas PNG, ditinjau secara visual) |
-| Lima MP3 dapat dibaca ffprobe | Lulus; durasi azan 102,4 detik, takbir 79,8 detik, ambience masing-masing 8 detik |
-| Endpoint MyQuran Jakarta Februari 2027 | HTTP 200, status true, 28 baris dengan imsak dan lima waktu salat |
-| Pemeriksaan pola credential / token / private key pada source | Tidak ditemukan pola yang diperiksa; bukan audit keamanan penuh |
-| Browser Chromium / Playwright, mobile, file://, audio aktual | **Belum lulus pengujian**: binary Chromium tidak tersedia pada runner. Skrip smoke tersedia untuk dijalankan pada lingkungan dengan browser. |
+## Hasil aktual
+- `node tests/calendar.cjs`: lulus KHGT, migrasi default lama, pilihan manual, batas malam takbir.
+- `node tests/navigation.cjs`: lulus collision OBB/circle, lintasan A*, pengecualian bangku, aturan makan.
+- `tests/header-motion.cjs`: simulasi deterministik seed 84125, 360 langkah × 0,1 detik per skenario (12 skenario: sahur, subuh, pagi, dzuhur, asar, persiapan berbuka, maghrib, isya, larut, hari biasa, takbir, pagi Idulfitri). Seluruh 12 skenario: 0 sampel posisi NPC aktif mengenai footprint penghalang, 0 pasangan NPC berjarak <0,24 unit, dan 0 NPC berjalur tertahan >2 detik di akhir skenario setelah koreksi jalur bangku. Jumlah NPC bergerak >1 unit: Subuh 21, Pagi 17, Dzuhur 22, Asar 26, persiapan 26, berbuka 13, Isya 28, larut 28; sahur 8 NPC duduk (animasi tangan, bukan berpindah posisi), sisanya di dalam. 16 reservasi unik saat berbuka, dilepas saat Isya. 15 pohon di luar footprint konservatif bangunan. 12 NPC perempuan, semua berhijab dan tidak memiliki mesh kaki/celana di dalam gamis. Anak-anak bermain, bola bergerak; aktivitas makan tidak muncul pada skenario puasa sebelum Maghrib. Mode standalone tidak melakukan request HTTP pada simulasi awal, kontrol terlihat, tanpa body/footer, tidak overflow horizontal pada viewport mobile, 0 pageerror.
+- `tests/live-browser.cjs`: animasi tidak dibekukan pada jam simulasi 08:05; posisi 29 NPC berubah selama pengamatan (termasuk muncul/berpindah dari status dalam rumah), jam tidak berubah sampai laju waktu diaktifkan. Laju 360× memajukan jam, dua uji pemutaran azan berhasil (Promise media play terpenuhi). 0 pageerror. Pengukuran software hanya sekitar 1 FPS di lingkungan headless; bukan hasil benchmark GPU fisik. Renderer menurunkan resolusi dan MSAA adaptif.
+- `tests/realtime.cjs`: mock API dengan jam 17:50 WIB dan Maghrib 18:02. Saat 17:50 larangan makan aktif; 18:03 makan diizinkan. Ini uji logika dengan respons tiruan, bukan pengukuran jadwal aktual.
+- `tests/offline.cjs`: beranda terintegrasi file://, GLB, viewport mobile dan menu responsif lulus.
+- `tests/smoke.cjs`: regresi 11 halaman dengan WebGL dimatikan (fallback), progres, data lintas halaman HTTP, tilawah, dzikir, zakat, jurnal, backup/restore, mock/cache MyQuran, KHGT/manual, menu mobile, file:// lulus tanpa pageerror.
+- Perbandingan byte: semua 10 halaman lain, bagian main/footer index, js/app.js, js/calendar.js, js/props.js, css/style.css dan css/home.css tetap sama dengan baseline.
+- Pemeriksaan pola token GitHub, webhook Discord, private key, dan nilai rahasia literal di source non-vendor: tidak ada kecocokan. Aset suara lama dan lisensinya dipertahankan; font lokal OFL dilampirkan. Tidak ada musik atau aset suara baru.
 
-## Menjalankan ulang
-- Pemeriksaan logika: `npm install --no-save @napi-rs/canvas`, lalu `node tests/logic.cjs`.
-- Smoke browser (opsional): pasang Playwright dan Chromium, jalankan server pada port 8765, lalu `node tests/smoke.cjs`. Sesuaikan executable browser dengan mesin. Skrip ini belum berhasil dijalankan end-to-end pada runner saat pengembangan.
-- Tidak ada pengujian lintas browser/mobile fisik, uji CORS browser pada API, waktu salat nyata di perangkat, atau performa FPS jangka panjang. Server bukan syarat untuk menampilkan aplikasi offline, tetapi konsistensi penyimpanan multi-halaman file:// bergantung pada browser.
+## Batasan
+- Collision menggunakan footprint/bounding shape, bukan pengecekan semua segitiga mesh atau cloth physics. Tidak menjamin tanpa clipping untuk setiap seed, perangkat, pose atau kombinasi pergantian waktu.
+- Rutinitas bersifat prosedural, tidak menampilkan interior rumah atau mensimulasikan gerakan kain fisik; NPC yang masuk rumah tidak dirender.
+- Kontak bayangan lokal dan bloom selektif warna/luminansi, bukan SSAO atau ray tracing. GPU fisik dan ponsel fisik belum diuji. Profil rendah mengurangi resolusi, MSAA, bloom demi performa.
+- API MyQuran hidup tidak terverifikasi dari lingkungan pengujian browser. Dokumentasi sumber dan kalender KHGT resmi diperiksa; jaringan jadwal diuji melalui mock/cache. Cakupan saat ini enam kota WIB. Takbir tidak dijalankan otomatis tanpa jadwal tanggal/kota terverifikasi.
+- Audio perlu aksi pengguna; uji headless tidak mengukur kualitas audio melalui speaker. Fallback adalah gambar diam Maghrib, tidak menjalankan animasi 3D.
+- Tidak melakukan deploy Vercel manual; integrasi deployment dari GitHub (jika dikonfigurasi) dapat berjalan otomatis.
 
-## Pengujian v0.7 (30 Desember 2026)
-- `node tests/calendar.cjs`: lulus KHGT 1448, migrasi default lama, pengaturan manual, batas Maghrib 8 Maret / Subuh 9 Maret dan jadwal kosong.
-- `node tests/logic.cjs`: lulus logika ibadah, Quran, progres, validasi backup, jadwal mock/cache dan zakat.
-- `tests/smoke.cjs`: Chromium dengan WebGL dimatikan, 11 halaman, localStorage lintas halaman, jurnal, download/restore JSON, jadwal mock/cache, mode real/dev, pengaturan KHGT/manual, 29 hari kalender, mobile menu halaman fitur, file://; tidak ada pageerror. API di-mock; bukan pengujian jaringan langsung.
-- `tests/header.cjs`: Chromium + software WebGL, model GLB benar-benar dimuat, render Maghrib, 15 pohon lolos cek footprint konservatif rumah/masjid, lebar viewport 1000px, screenshot aktual, tidak ada pageerror. Satu dari 16 pohon awal dihapus karena posisi aman tidak ditemukan. Tidak mengklaim pemeriksaan collision mesh sempurna.
-- `tests/offline.cjs`: Chromium, file:// langsung dengan model tersemat, viewport 390×844, menu responsif, tidak ada pageerror. Tidak perlu server. Konsistensi localStorage lintas file tetap tergantung browser.
-- Pemeriksaan statis 11 file HTML, ID unik, tautan/aset lokal; lulus. Scan pola GitHub/OpenAI/Google/AWS/private key tidak menemukan kecocokan; bukan audit menyeluruh. Atribusi lama dan MIT vendor dipertahankan.
-- Keterbatasan: tidak ada pengujian GPU/perangkat mobile fisik, audio terdengar langsung, FPS target, atau jadwal MyQuran jaringan nyata pada v0.7. Fallback statis berasal dari checkpoint Maghrib sebelum koreksi posisi pohon. Kalender KHGT hanya snapshot resmi 1448 H; tahun berikutnya perlu pembaruan data atau mode manual.
-
-Jalankan smoke dengan server lokal port 8766 dan header dengan port 8767 (misalnya `python -m http.server 8766`); set CHROMIUM_PATH ke executable Chromium. Tes offline tidak memerlukan server.
+## Menjalankan tes
+Instal Playwright/Chromium di lingkungan pengujian. Atur `CHROMIUM_PATH` jika diperlukan. Dari direktori repo, jalankan `python3 tools/build_standalone.py` untuk membuat HTML di folder induk, lalu `node tests/header-motion.cjs` dan `node tests/live-browser.cjs`. Buat direktori `qc/` dahulu bila belum ada. Untuk smoke test, jalankan local server port 8766. Tes mock API tidak memakai jadwal salat sungguhan.

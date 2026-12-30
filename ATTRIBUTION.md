@@ -32,3 +32,9 @@
 
 ## Header v0.7
 Lihat preview/v0.7-header/README.md dan vendor/LICENSE-three.txt (MIT). Rumah GLB orisinal, logo pintu dari kit branding yang disetujui, fallback tangkapan render aktual versi checkpoint. Audio sama dengan v0.6.
+
+## Font header
+- Lora, Regular, © The Lora Project Authors; SIL Open Font License 1.1. Sumber paket Fontsource: https://fontsource.org/fonts/lora.
+- DM Sans, Regular dan Medium; SIL Open Font License 1.1. Sumber paket Fontsource: https://fontsource.org/fonts/dm-sans.
+- Berkas WOFF2 Latin lokal; lisensi lengkap di `assets/fonts/LICENSE-lora.txt` dan `assets/fonts/LICENSE-dm-sans.txt`.
+- Favicon: siluet pintu Serambi yang sudah disetujui pemilik proyek, hitam dengan latar putih opak. Daun, cabang dan pakaian dibuat secara prosedural dalam kode; tidak ada aset eksternal baru.

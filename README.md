@@ -1,36 +1,35 @@
 # Serambi
 
-**Di antara waktu dan doa.** Serambi adalah pengembangan RamadhanChallange (Ramadhanify), ruang pendamping ibadah sehari-hari berbahasa Indonesia dengan desa 3D bergaya pixel art yang hidup mengikuti waktu salat.
+**Di antara waktu dan doa.** Serambi adalah ruang pendamping ibadah berbahasa Indonesia, dengan kampung diorama 3D yang mengikuti waktu salat.
 
 ## Fitur
-- Beranda sinematik: rumah, masjid, pepohonan, lampu dan NPC dengan delapan fase waktu. Suasana berubah berdasarkan jadwal MyQuran dan waktu kota.
-- Ibadah: daftar lima salat, puasa, tiga dzikir, target halaman Al-Qur’an, progres empat kategori dan streak harian.
-- Al-Qur’an: target halaman harian, 30 juz dan riwayat jumlah khatam.
-- Jadwal: imsakiyah bulanan dari MyQuran berdasarkan enam kota awal (WIB), cache offline.
-- Doa: lima bacaan dari proyek sebelumnya. Dzikir: sepuluh bacaan dan tasbih 33/100/1000.
-- Zakat: estimasi penghasilan dan emas, nisab dan haul.
-- Kalender Ramadan, jurnal pribadi, pengaturan, backup/restore JSON, halaman tentang dan atribusi.
+- Beranda: kampung real-time Three.js, kamera tetap, delapan fase cahaya, aktivitas warga, azan Maghrib dan takbir malam Idulfitri.
+- Jadwal salat bulanan berdasarkan kota, dengan cache offline.
+- Ibadah harian, target tilawah, khatam, kumpulan doa, dzikir dan tasbih digital.
+- Kalkulator zakat, kalender Ramadan, jurnal, pengaturan serta backup/restore JSON.
+- 11 halaman, tanpa akun atau database eksternal.
 
-## Jalankan
-Buka `index.html` langsung dari folder hasil ekstraksi; tidak perlu instalasi, CDN atau Live Server. Semua halaman, model dan audio ada di repositori. Untuk penyimpanan lintas halaman yang konsisten, gunakan origin HTTP yang sama, misalnya `python3 -m http.server 8000` dari folder proyek (opsional). Perilaku localStorage pada URL file:// berbeda menurut browser, sehingga progres antarhalaman offline langsung tidak dijamin. Jadwal membutuhkan internet saat pertama kali dimuat; cache hanya berlaku pada origin dan kota/bulan terkait.
+## Menjalankan
+Buka `index.html` langsung dari folder source. Model, font dan audio tersedia lokal; tidak perlu CDN atau Live Server. Untuk localStorage yang konsisten antarhalaman, gunakan origin HTTP yang sama (misalnya `python3 -m http.server 8000`, opsional). Browser dapat memisahkan penyimpanan pada URL file://.
 
-Pengguna biasa melihat waktu nyata. Untuk pengujian saja, buka `index.html?dev=1` atau file lokal: panel kontrol menyediakan fase, kamera, siklus, uji azan dan simulasi Idulfitri. Audio mati secara default dan perlu klik ikon suara. Azan Maghrib dipicu saat waktu terverifikasi memasuki Maghrib dengan halaman terbuka dan suara aktif; tidak berfungsi sebagai alarm latar belakang. Takbir hanya pada tanggal malam Idulfitri yang diisi pengguna (sesuaikan dengan keputusan resmi). Bila jadwal belum tersedia, desa memakai jam perkiraan, **bukan jadwal ibadah resmi** dan azan otomatis tidak aktif. Perkiraan awal Ramadan 2027 adalah 8 Februari, dapat diubah; bukan penetapan resmi.
+Pada situs HTTP/HTTPS, jam nyata aktif secara default. Untuk pengujian, buka `index.html?dev=1` atau file lokal. Pilih Ramadan, hari biasa atau Idulfitri, fase waktu, slider, laju waktu (diam/1×/5×/10×/60×/360×), jeda warga atau acak rutinitas. Jam simulasi diam tidak menghentikan animasi warga. Tombol uji azan dapat dipakai berulang. Pengujian standalone khusus header dapat dibangun dengan `python3 tools/build_standalone.py`; hasilnya `Serambi_Header_Test.html` di folder induk.
 
-## Data dan privasi
-Tidak ada akun, server database, CRM atau telemetri. Catatan disimpan melalui localStorage. MyQuran menerima permintaan kota dan bulan saja. Backup JSON versi 2 dapat diunduh dari Pengaturan; versi 1 Serambi juga dapat dipulihkan. Cadangkan sebelum mengganti perangkat atau menghapus data browser. File cadangan berisi catatan pribadi dalam teks biasa. Data RamadhanChallange di origin lama tidak dapat diambil otomatis oleh Serambi.
+## Waktu dan kalender
+Jadwal berasal dari [MyQuran API v2](https://api.myquran.com/v2/doc), yang menyatakan sumber jadwalnya Bimas Islam Kementerian Agama RI. Kota awal: Jakarta, Tangerang Selatan, Bandung, Surabaya, Semarang, Medan (semuanya WIB). Data percobaan bukan jadwal ibadah aktual. Jika API atau cache yang sesuai tanggal/kota tidak tersedia, aktivitas hanya perkiraan, tidak ada azan otomatis atau makan NPC berpuasa sebelum jadwal terverifikasi. Azan otomatis memerlukan halaman terbuka, suara aktif setelah interaksi pengguna dan transisi menuju Maghrib; bukan alarm latar belakang. Takbir hanya malam Idulfitri.
+
+Default kalender mengikuti [KHGT Muhammadiyah 1448 H](https://khgt.muhammadiyah.or.id/kalendar-hijriah?year=1448): 1 Ramadan 8 Februari 2027, 29 hari, 1 Syawal 9 Maret 2027. Malam takbiran mulai Maghrib 8 Maret sampai Subuh 9 Maret sesuai jadwal kota. Pilihan manual tetap tersedia untuk penyesuaian. Tidak memprediksi tahun berikutnya secara otomatis.
+
+## Privasi
+Catatan disimpan di browser melalui localStorage. Serambi tidak membutuhkan akun, CRM, server database atau telemetri. Permintaan jadwal membawa ID kota dan bulan ke MyQuran. Cadangkan data dari Pengaturan sebelum berganti perangkat, browser atau menghapus data. File cadangan JSON memuat catatan pribadi dalam teks biasa; simpan dengan aman. Format backup v2 serta kompatibilitas pemulihan v1 dipertahankan.
 
 ## Struktur
-11 halaman HTML; `css/` untuk gaya; `js/app.js` untuk fungsi utama, `js/village.js` untuk renderer perspektif 3D Canvas 2D (bukan WebGL), `js/props.js` untuk objek 3D kartu; `assets/` berisi logo, favicon dan audio lokal.
+- `index.html`: header kampung dan beranda.
+- `js/header07.js`: renderer real-time, pencahayaan, NPC, audio, kontrol waktu.
+- `js/world08.js`: navigasi collision-aware dan aturan makan Ramadan.
+- `js/calendar.js`: kalender KHGT dan manual.
+- `js/app.js`, `js/props.js`: fitur ibadah, penyimpanan lokal dan ilustrasi kartu (tidak diubah).
+- `preview/v0.7-header/`: checkpoint, GLB dan vendor Three.js r128.
+- `assets/`: identitas, font lokal, fallback aktual dan audio.
+- `tools/build_standalone.py`: build HTML khusus header tanpa server.
 
-## Atribusi
-Lihat [ATTRIBUTION.md](ATTRIBUTION.md). Sumber fitur dan bacaan: [RamadhanChallange](https://github.com/intannz/RamadhanChallange) oleh pemilik proyek. Tidak menyalin aset Canva dari proyek lama. Aset pihak ketiga mengikuti lisensi masing-masing, bukan lisensi umum source. Tidak menetapkan lisensi kode baru tanpa keputusan pemilik.
-
-## Pengujian
-Lihat [TESTING.md](TESTING.md) untuk hasil dan keterbatasan pengujian aktual.
-
-## v0.7 — Living Diorama
-Beranda memakai header Three.js r128 dengan kamera tetap, 8 fase dan aktivitas warga. Pengunjung memakai jam WIB dan jadwal MyQuran; `index.html?dev=1` membuka kontrol uji. Buka `index.html` langsung tanpa Live Server; model tersemat di `js/header07-offline.js` hanya dimuat lewat file://. Website HTTP memuat GLB asli. Jika perangkat tidak mendukung WebGL, fallback statis tetap tersedia. Seluruh 11 halaman dan penyimpanan lokal v0.6 dipertahankan.
-
-Kalender default: [KHGT Muhammadiyah 1448 H](https://khgt.muhammadiyah.or.id/kalendar-hijriah?year=1448), 1 Ramadan 8 Februari 2027, 29 hari, 1 Syawal 9 Maret 2027. Takbiran mulai Maghrib 8 Maret hingga Subuh 9 Maret, memakai jadwal kota terverifikasi; tidak ada prediksi tahun berikutnya. Pengaturan manual dapat dipakai untuk keputusan lain. Backup v2 tetap kompatibel; default lama dimigrasikan, penyesuaian tanggal lama dipertahankan.
-
-Checkpoint preview berada di `preview/v0.7-header/`; aset biner dan vendor dipakai bersama oleh beranda.
+Lihat [ATTRIBUTION.md](ATTRIBUTION.md) untuk sumber dan lisensi aset serta [TESTING.md](TESTING.md) untuk pengujian dan batasannya.
