@@ -20,7 +20,5 @@ function mock(page,extra={}){
  const q=mock("quran");assert.equal(q.ids.qRead.value,20);q.ids.juzGrid.children[0].onclick();assert.match(q.ids.qtext.textContent,/1 dari 30/);
  const v=S.normalize({days:{[d]:{tasks:{Puasa:true},journal:"uji"}},juz:5,dz:2});assert.equal(v.juz.length,5);assert.throws(()=>S.normalize({days:{bad:{}},juz:0,dz:0}));assert.throws(()=>S.normalize({days:{},juz:[31],dz:0},true));
  const r=await S.schedule("2027-02");assert.equal(r.rows.length,1);const offline=mock("tentang",{offline:true});assert.equal((await offline.ctx.Serambi.schedule("2027-02")).rows.length,1);assert.equal((await offline.ctx.Serambi.schedule("2027-03")).rows.length,0);
- const zak=mock("zakat");zak.ids.goldPrice.value=1000000;zak.ids.income.value=10000000;zak.ids.otherIncome.value=0;zak.ids.zakatType.value="income";zak.ids.zakatForm.onsubmit({preventDefault(){}});assert.match(zak.ids.zakatAmount.textContent,/250.000/);
- zak.ids.zakatType.value="gold";zak.ids.goldGrams.value=100;zak.ids.haul.checked=true;zak.ids.zakatForm.onsubmit({preventDefault(){}});assert.match(zak.ids.zakatAmount.textContent,/2.500.000/);
- console.log("PASS: progress, persistence, Quran, backup normalization, mock API validation/cache, zakat");
+ console.log("PASS: progress, persistence, Quran, backup normalization, mock API validation/cache; new zakat separately in final.cjs");
 })().catch(e=>{console.error(e);process.exitCode=1});

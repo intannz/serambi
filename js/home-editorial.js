@@ -42,7 +42,7 @@
     date.textContent=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(today+"T00:00:00Z"));
     $("homeJuz").textContent=state.juz.length+" dari 30 juz";
     $("homeJuzBar").value=state.juz.length;
-    $("homeDzikir").textContent=state.dz ? state.dz.toLocaleString("id-ID")+" / "+state.dzTarget.toLocaleString("id-ID")+" hitungan" : "Hitung dan baca dzikir.";
+    $("homeDzikir").textContent=state.dzDaily?.[today] ? state.dzDaily[today].toLocaleString("id-ID")+" hitungan hari ini" : "Hitung dan baca dzikir.";
     $("homeJournal").textContent=day?.journal.trim()?"Catatan hari ini tersimpan.":"Belum ada catatan hari ini.";
   }
   refresh();window.addEventListener("pageshow",event=>{if(event.persisted)location.reload();else refresh();});window.addEventListener("serambi-city",refresh);

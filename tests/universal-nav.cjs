@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
-const root=path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),pages=["index","jadwal","ibadah","quran","doa","dzikir","zakat","kalender","jurnal","pengaturan","tentang"];
+const root=path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p),"utf8"),pages=["index","jadwal","ibadah","quran","doa","dzikir","zakat","kalender","jurnal","tentang"];
 let reference;const cache=new Map();let time=Date.parse("2027-02-10T10:00:00+07:00");
 class Clock extends Date{constructor(...a){super(...(a.length?a:[time]))}static now(){return time}}
 class El{constructor(){this.attrs={};this.dataset={};this.style={};this.hidden=true;this.textContent="";const classes=new Set();this.classList={toggle:(x,v)=>v?classes.add(x):classes.delete(x),remove:x=>classes.delete(x),contains:x=>classes.has(x)}}setAttribute(k,v){this.attrs[k]=String(v)}getAttribute(k){return this.attrs[k]}contains(x){return this===x}focus(){}click(){this.onclick?.()}querySelectorAll(){return []}}
@@ -9,4 +9,4 @@ let home=env("index");assert.equal(home.body.dataset.theme,"light");home.ids.the
 for(const page of pages){let e=env(page);assert.equal(e.body.dataset.theme,"dark",page);e.ids.menu.click();assert.ok(e.ids.navMenu.classList.contains("open"));e.ids.themeToggle.click();assert.ok(!e.ids.navMenu.classList.contains("open"));assert.equal(e.ids.themeMenu.hidden,false);e.docEvents.keydown({key:"Escape"});assert.equal(e.ids.themeMenu.hidden,true)}
 let j=env("jadwal");j.ids.themeLight.click();assert.equal(env("ibadah").body.dataset.theme,"light");j.ids.themeAuto.click();assert.equal(j.body.dataset.theme,"light");time=Date.parse("2027-02-10T20:00:00+07:00");assert.equal(env("ibadah").body.dataset.theme,"dark");home.ids.phase.textContent="Ashar";home.c.SerambiTheme.choose("auto");assert.equal(home.body.dataset.theme,"light");
 home.ids.audio.click();assert.equal(cache.get("serambi-village-sound"),"true");assert.equal(env("quran").ids.audio,undefined);
-console.log("PASS: shared navbar 11 pages (audio only on home), active link, all routes, unique IDs, three themes, auto phase, cross-page persistence, menu exclusivity/Escape, sound preference");
+console.log("PASS: shared navbar 10 pages (audio only on home), active link, all routes, unique IDs, three themes, auto phase, cross-page persistence, menu exclusivity/Escape, sound preference");

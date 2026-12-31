@@ -30,3 +30,8 @@
 ## Dzikir dan Doa
 - Dua model GLB asli, tasbih kayu berubah ungu per butir, kamera tetap, LCD dan tombol dinamis.
 - Halaman editorial ungu dan hijau, pencarian, kategori, favorit, riwayat, cache serta integrasi Ibadah Harian dan backup.
+
+## Integrasi fitur
+- Reader Quran, kalkulator zakat, kalender KHGT, jurnal, halaman tentang.
+- Rekap dzikir harian, backup kompatibel, reset di beranda, hapus Pengaturan dari navigasi.
+- Footer universal adaptif, popup perayaan, gambar WebP transparan, cache shell.

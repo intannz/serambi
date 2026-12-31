@@ -26,6 +26,9 @@ for m in re.finditer(r'<script defer src="([^"]+)"></script>',html):
   for rel in ['assets/azan.mp3','assets/takbir.mp3','assets/pagi.mp3','assets/pasar.mp3','assets/malam.mp3','assets/header08/fallback.webp']:
    code=code.replace('"'+rel+'"',json.dumps(data(rel)))
   scripts.append((root/'js/header07-offline.js').read_text())
+ if f.endswith("final.js"):
+  for rel in ["assets/holiday/ketupat.webp","assets/holiday/domba.webp","assets/holiday/iftar.webp","assets/home/kalender.webp","assets/home/tilawah.webp","assets/home/jadwal-salat.webp"]:
+   code=code.replace('"'+rel+'"',json.dumps(data(rel)))
  scripts.append(code)
 html=re.sub(r'<script defer src="[^"]+"></script>','',html)
 html=html.replace('</body>','\n'.join('<script>'+x.replace('</script','<\\/script')+'</script>' for x in scripts)+'</body>')

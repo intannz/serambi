@@ -41,10 +41,10 @@ function env(){
  const data=JSON.parse(await blob.text());assert.equal(data.version,2);assert.equal(data.app,"serambi");
  const importText=async text=>ids.homeRestoreFile.onchange({target:{files:[{size:text.length,text:async()=>text}],value:"test"}});
  await importText("{}");assert.match(ids.homeDataStatus.textContent,/tidak valid/);assert.equal(reloadCount,0);
- data.data.juz=[1,2,3];data.data.dz=11;data.data.days[today]={tasks:{Subuh:true,Puasa:true},qTarget:20,qRead:10,journal:"Tes catatan"};
+ data.data.juz=[1,2,3];data.data.dz=11;data.data.dzDaily={[today]:11};data.data.days[today]={tasks:{Subuh:true,Puasa:true},qTarget:20,qRead:10,journal:"Tes catatan"};
  confirmAnswer=false;await importText(JSON.stringify(data));assert.match(ids.homeDataStatus.textContent,/dibatalkan/);assert.equal(reloadCount,0);assert.equal(storage.has("serambi-v2"),false);
  confirmAnswer=true;await importText(JSON.stringify(data));assert.equal(reloadCount,1);
- ({ctx,ids}=env());assert.equal(ids.homeJuz.textContent,"3 dari 30 juz");assert.equal(ids.homeDzikir.textContent,"11 / 33 hitungan");assert.match(ids.homeJournal.textContent,/tersimpan/);assert.equal(ids.dailyProgress.textContent,"43%");assert.equal(ctx.Serambi.state.days[today].journal,"Tes catatan");
+ ({ctx,ids}=env());assert.equal(ids.homeJuz.textContent,"3 dari 30 juz");assert.equal(ids.homeDzikir.textContent,"11 hitungan hari ini");assert.match(ids.homeJournal.textContent,/tersimpan/);assert.equal(ids.dailyProgress.textContent,"43%");assert.equal(ctx.Serambi.state.days[today].journal,"Tes catatan");
  // Synthetic dates exercise countdown before, during and after Ramadan without
  // changing the official calendar or current date in the published preview.
  const original=storage.get("serambi-v2");

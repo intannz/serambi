@@ -3,7 +3,7 @@ import base64, mimetypes, re, sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 page=sys.argv[1]
-assert page in ('jadwal','ibadah','dzikir','doa')
+assert page in ('jadwal','ibadah','dzikir','doa','quran','zakat','kalender','jurnal','tentang')
 out=Path(sys.argv[2])
 html=(root/(page+'.html')).read_text()
 def data(p):
@@ -20,6 +20,11 @@ html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,html)
 html=re.sub(r'((?:src|href)=")([^"]+\.(?:png|webp))"',lambda m:m[1]+data(root/m[2])+'"',html)
 scripts=[(root/m[1]).read_text() for m in re.finditer(r'<script defer src="([^"]+)"></script>',html)]
 html=re.sub(r'<script defer src="[^"]+"></script>','',html)
+for i,s in enumerate(scripts):
+    if 'function popup(e,key)' in s:
+        for rel in ['assets/holiday/ketupat.webp','assets/holiday/domba.webp','assets/holiday/iftar.webp','assets/home/kalender.webp','assets/home/tilawah.webp','assets/home/jadwal-salat.webp']:
+            s=s.replace('"'+rel+'"','"'+data(root/rel)+'"')
+        scripts[i]=s
 if page=='dzikir':
     import json
     embedded={}

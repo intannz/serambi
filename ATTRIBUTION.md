@@ -54,3 +54,9 @@ Teks Arab ayat diperiksa dengan halaman Quran.com; bagian Indonesia diberi label
 - Model tasbih kayu dan digital, render transparan: geometri/material orisinal Serambi, dibuat dengan Blender; tidak memakai model pihak ketiga.
 - Bacaan daring: [EQuran.id Doa & Dzikir API](https://equran.id/apidev/doa), sumber per bacaan ditampilkan bila tersedia. Cache hanya lokal di peramban; bukan himpunan API yang dibundel.
 - Koleksi luring berasal dari halaman Doa/Dzikir Serambi sebelumnya; rujukan yang belum diverifikasi diberi penanda.
+
+## Integrasi halaman dan perayaan
+- assets/holiday/ketupat.webp, domba.webp, iftar.webp: gambar generatif asli sesi Serambi yang disetujui pengguna, dioptimalkan WebP dengan alpha; bukan model 3D.
+- EQuran.id v2: https://equran.id/apidev/v2, data Quran dari Kemenag RI menurut dokumentasi provider. https://equran.id/terms — tidak membundel rekaman, tafsir, atau terjemahan lengkap. Cache per permintaan di browser; audio streaming dari CDN provider.
+- KHGT 1448/1449: https://khgt.muhammadiyah.or.id/kalendar-hijriah?year=1448 dan https://khgt.muhammadiyah.or.id/kalendar-hijriah?year=1449, dihisab Majelis Tarjih dan Tajdid PP Muhammadiyah. Awal bulan ditranskripsi dari setiap tanggal 13 dikurangi 12 hari, dicocokkan dengan batas Ramadan/Syawal. Cakupan 16 Juni 2026–24 Mei 2028.
+- BAZNAS RI https://baznas.go.id/ — acuan nisab dan haul, nominal tahun 2026 bukan nilai tetap untuk 2027.
