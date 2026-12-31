@@ -1,0 +1,57 @@
+@font-face{font-family:"DM Sans";src:url('../assets/fonts/dm-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url('../assets/fonts/dm-sans-latin-500-normal.woff2') format('woff2');font-weight:500;font-display:swap}
+/* The approved homepage navigation, shared without loading village CSS on feature pages. */
+:root{--nav-h:82px}
+#nav.nav{position:fixed;inset:0 0 auto;z-index:60;height:var(--nav-h);padding:16px 4.4%;display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);font-family:"DM Sans",Arial,sans-serif;color:#fff;background:transparent;transition:background .3s,color .3s,box-shadow .3s}
+#nav .brand{position:relative;width:166px;flex:0 0 166px;height:48px;line-height:0}
+#nav .logo{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;object-position:left center;transition:opacity .25s}
+#nav .logo.black{opacity:0}#nav .logo.white{opacity:1}
+#nav nav{display:flex;align-items:center;justify-content:center;gap:clamp(6px,.9vw,16px)}
+#nav nav a{font:500 13px/1.3 "DM Sans",Arial,sans-serif;color:inherit;background:none;text-decoration:none;white-space:nowrap;border:0;padding:10px 0;position:relative}
+#nav nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:1px;background:currentColor}
+#nav .tools{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#nav .icon{border:0;background:none;color:inherit;border-radius:0;text-decoration:none;min-height:0;width:34px;height:34px;display:grid;place-items:center;padding:5px;cursor:pointer}
+#nav .icon svg{width:23px;height:23px;display:block}#nav .icon:hover{opacity:.72}
+#nav #menu{display:none}
+#nav .nav-theme{position:relative}
+#nav #themeToggle span{display:grid;place-items:center}
+#nav #themeToggle span[hidden]{display:none!important}
+#nav #themeMenu{position:absolute;right:0;top:calc(100% + 12px);min-width:170px;border:1px solid #d9d3c8;border-radius:8px;padding:5px;background:#fffaf2;color:#222b34;box-shadow:0 8px 30px #17203328}
+#nav #themeMenu[hidden]{display:none!important}
+#nav #themeMenu button{min-height:42px;border:0;background:none;color:inherit;display:flex;align-items:center;gap:11px;padding:8px 10px;width:100%;text-align:left;font:500 14px/1.3 "DM Sans",Arial,sans-serif;border-radius:5px}
+#nav #themeMenu button:hover,#nav #themeMenu button[aria-pressed=true]{background:#e6ded1}
+#nav #themeMenu svg{width:19px;height:19px;flex:none}
+#nav .theme-check{margin-left:auto;visibility:hidden}#nav #themeMenu [aria-pressed=true] .theme-check{visibility:visible}
+#nav.scrolled,.legacy-feature #nav{color:#18191b;background:#fffaf0e8;backdrop-filter:blur(16px);box-shadow:0 1px 0 #18191b17}
+#nav.scrolled .logo.black,.legacy-feature #nav .logo.black{opacity:1}
+#nav.scrolled .logo.white,.legacy-feature #nav .logo.white{opacity:0}
+body[data-theme=dark] #nav.scrolled,body[data-theme=dark].legacy-feature #nav{color:#fff;background:#171e32eb;box-shadow:0 1px 0 #fff2}
+body[data-theme=dark] #nav.scrolled .logo.black,body[data-theme=dark].legacy-feature #nav .logo.black{opacity:0}
+body[data-theme=dark] #nav.scrolled .logo.white,body[data-theme=dark].legacy-feature #nav .logo.white{opacity:1}
+body[data-theme=dark] #nav #themeMenu{background:#252e45;color:#fff;border-color:#586178}
+body[data-theme=dark] #nav #themeMenu button:hover,body[data-theme=dark] #nav #themeMenu button[aria-pressed=true]{background:#414c65}
+.feature-page .feature-hero{margin-top:0;padding-top:var(--nav-h)}
+.legacy-feature>.page{padding-top:calc(var(--nav-h) + 40px)}
+/* Legacy pages keep their existing design and only adopt theme colors. */
+.legacy-feature[data-theme=dark]{--paper:#171e32;--ink:#f5f3ec;--muted:#c9d0de;--cream:#252e45;--edge:#576178;--green:#efcf95;--shadow:0 18px 45px #080d2040;color-scheme:dark}
+.legacy-feature[data-theme=dark] button:not(.secondary):not(.journal-entry):not(.icon):not(#themeMenu button),.legacy-feature[data-theme=dark] .primary,.legacy-feature[data-theme=dark] .juz-grid button.done{color:#272838}
+.legacy-feature[data-theme=dark] .juz-grid button:not(.done){color:var(--ink)}
+.legacy-feature[data-theme=dark] tr.current{color:#282c35;background:#efcf95}
+.legacy-feature[data-theme=dark] .secondary,.legacy-feature[data-theme=dark] .journal-entry{color:var(--green)}
+@media(max-width:1350px){#nav nav a{font-size:12px}#nav nav{gap:11px}#nav.nav{gap:14px}}
+@media(max-width:1190px){
+ :root{--nav-h:66px}
+ #nav.nav{padding:10px 5%;gap:12px}
+ #nav .brand{width:135px;flex-basis:135px;height:42px}
+ #nav #menu{display:grid}
+ #nav nav{display:none;position:absolute;left:0;right:0;top:var(--nav-h);background:#141a22f4;color:#fff;backdrop-filter:blur(12px);padding:18px 5%;grid-template-columns:1fr 1fr;align-items:start;gap:8px;max-height:calc(100dvh - var(--nav-h));overflow:auto}
+ #nav nav.open{display:grid}
+ #nav nav a{font-size:14px;padding:9px 0}
+ #nav nav a[aria-current=page]::after{right:auto;width:35px}
+ #nav.scrolled nav,.legacy-feature #nav nav{background:#fffaf2f7;color:#20252b}
+ body[data-theme=dark] #nav.scrolled nav,body[data-theme=dark].legacy-feature #nav nav{background:#171e32f7;color:#fff}
+ #nav .tools{gap:8px}
+ .legacy-feature>.page{padding-top:calc(var(--nav-h) + 24px)}
+}
+@media(max-width:360px){#nav.nav{padding-inline:12px;gap:8px}#nav .brand{width:118px;flex-basis:118px}#nav .tools{gap:4px}#nav .icon{width:32px}}
+@media(prefers-reduced-motion:reduce){#nav.nav,#nav .logo{transition:none}}

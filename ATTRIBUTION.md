@@ -38,3 +38,14 @@ Lihat preview/v0.7-header/README.md dan vendor/LICENSE-three.txt (MIT). Rumah GL
 - DM Sans, Regular dan Medium; SIL Open Font License 1.1. Sumber paket Fontsource: https://fontsource.org/fonts/dm-sans.
 - Berkas WOFF2 Latin lokal; lisensi lengkap di `assets/fonts/LICENSE-lora.txt` dan `assets/fonts/LICENSE-dm-sans.txt`.
 - Favicon: siluet pintu Serambi yang sudah disetujui pemilik proyek, hitam dengan latar putih opak. Daun, cabang dan pakaian dibuat secara prosedural dalam kode; tidak ada aset eksternal baru.
+
+## Aset fitur Ibadah
+- assets/home/bunga-lily.png: aset generatif dari sesi desain Serambi, “Tahapan Pertumbuhan Bunga Lily Gaya Voxel.png”, disetujui pengguna. Empat tahap ditampilkan sebagai sprite CSS dari PNG transparan asli, bukan model 3D editable.
+- Ilustrasi jam matahari dan sajadah memakai aset beranda yang sudah ada, tanpa perubahan.
+
+## Bekal hari ini
+Teks Arab ayat diperiksa dengan halaman Quran.com; bagian Indonesia diberi label “Makna ringkas” (parafrasa editorial, bukan edisi terjemahan resmi), dan refleksi aplikasi ditampilkan terpisah.
+- QS. Asy-Syarh: 5 — https://quran.com/id/melapangkan/5
+- QS. Ar-Ra'd: 28 (penggalan) — https://quran.com/id/guruh-petir/28
+- QS. Al-Baqarah: 153 — https://quran.com/id/sapi-betina/153
+- QS. Az-Zumar: 53 (penggalan) — https://quran.com/id/para-rombongan/53

@@ -33,3 +33,9 @@ Catatan disimpan di browser melalui localStorage. Serambi tidak membutuhkan akun
 - `tools/build_standalone.py`: build HTML khusus header tanpa server.
 
 Lihat [ATTRIBUTION.md](ATTRIBUTION.md) untuk sumber dan lisensi aset serta [TESTING.md](TESTING.md) untuk pengujian dan batasannya.
+
+### Preview Jadwal dan Ibadah
+Buka `jadwal.html` atau `ibadah.html` setelah ekstraksi ZIP. Jadwal pertama memerlukan internet; cache yang sesuai dapat dipakai offline. Catatan tersimpan lokal. Lihat [catatan preview dan QC](FEATURE-PREVIEW.md) untuk kompatibilitas backup dan keterbatasan browser file lokal.
+
+### Tema dan navigasi
+Seluruh halaman memakai navbar Serambi yang sama. Klik ikon tema di samping suara untuk memilih Terang, Gelap, atau Otomatis. Otomatis mengikuti fase kampung pada beranda dan waktu salat kota pilihan pada halaman lain, menggunakan jadwal cache jika tersedia. Tanpa jadwal valid, batas waktu hanya dipakai untuk warna tampilan, bukan untuk menetapkan waktu salat. Pengaturan tema tetap tersimpan secara lokal. Suara hanya diputar di kampung; ikon suara halaman lain mengatur preferensi kampung. Browser dapat meminta interaksi untuk memutar suara.

@@ -1,0 +1,62 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs'),http=require('node:http');
+const project=path.resolve(__dirname,'..'),preview=process.argv[2]; 
+const media={'.html':'text/html','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.woff2':'font/woff2','.mp3':'audio/mpeg','.glb':'model/gltf-binary'};
+const server=http.createServer((req,res)=>{const p=path.join(project,decodeURIComponent(req.url.split('?')[0]==='/'?'/index.html':req.url.split('?')[0]));if(!p.startsWith(project)||!fs.existsSync(p)||!fs.statSync(p).isFile()){res.writeHead(404);res.end();return}res.setHeader('Content-Type',media[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(res)});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const url='http://127.0.0.1:'+server.address().port+'/index.html';
+ const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}), headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+ const errors=[];
+ async function visit(viewport, target){
+  const pc=await browser.newContext({viewport,acceptDownloads:true});
+  await pc.route('https://api.myquran.com/**',r=>r.abort());
+  const p=await pc.newPage();p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(target,{waitUntil:'domcontentloaded',timeout:60000});
+  await p.waitForFunction(()=>window.serambiHeader?.ready&&serambiHeader.glb&&serambiHeader.frames>0,{},{timeout:90000});
+  await p.evaluate(()=>serambiHeader.freeze=true);
+  await p.waitForFunction(()=>document.querySelector('#scheduleStatus').textContent.includes('belum tersedia'));
+  return {pc,p};
+ }
+ const {pc,p}=await visit({width:1440,height:900},url);
+ assert.equal(await p.locator('#uji').isVisible(),false);
+ assert.equal(await p.evaluate(()=>Math.round(document.querySelector('.world').getBoundingClientRect().height)),900);
+ assert.equal(await p.locator('#body img').count(),9);
+ await p.evaluate(()=>document.querySelectorAll('#body img').forEach(img=>img.loading='eager'));
+ await p.waitForFunction(()=>[...document.querySelectorAll('#body img')].every(img=>img.complete&&img.naturalWidth===480));
+ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ console.log('HTTP: header GLB ready, full-screen, real time default, nine assets decoded, no horizontal overflow');
+ await p.screenshot({path:'/mnt/data/Serambi_Homepage_Header.png'});
+ await p.locator('#body').screenshot({path:'/mnt/data/Serambi_Homepage_Body.png',timeout:60000});
+ // All existing page destinations remain reachable in source.
+ const links=await p.locator('#navMenu a, #body a, .home-footer a').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.getAttribute('href')))]);
+ for(const href of links)assert.equal((await pc.request.get(new URL(href,url).href)).status(),200,href);
+ console.log('All homepage and nav destination files return HTTP 200:',links.join(', '));
+ const dl= p.waitForEvent('download');await p.locator('#homeExport').click();const download=await dl;
+ const data=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(data.app,'serambi');assert.equal(data.version,2);
+ await p.locator('#homeRestoreFile').setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+ await p.waitForFunction(()=>document.getElementById('homeDataStatus').textContent.includes('tidak valid'));
+ data.data.juz=[1,2,3];data.data.dz=11;
+ const date=await p.evaluate(()=>Serambi.today());data.data.days[date]={tasks:{Subuh:true,Puasa:true},qTarget:20,qRead:10,journal:'Tes catatan'};
+ // Declined restore must not replace current data.
+ p.once('dialog',d=>d.dismiss());
+ await p.locator('#homeRestoreFile').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await p.waitForFunction(()=>document.getElementById('homeDataStatus').textContent.includes('dibatalkan'));
+ assert.equal(await p.locator('#homeJuz').textContent(),'0 dari 30 juz');
+ p.once('dialog',d=>d.accept());
+ await p.locator('#homeRestoreFile').setInputFiles({name:'test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await p.waitForFunction(()=>document.querySelector('#homeJuz').textContent==='3 dari 30 juz');
+ assert.match(await p.locator('#homeDzikir').textContent(),/11 \/ 33/);
+ assert.match(await p.locator('#homeJournal').textContent(),/tersimpan/);
+ assert.equal(await p.evaluate(()=>Serambi.state.days[Serambi.today()].journal),'Tes catatan');
+ console.log('Export v2 JSON; reject invalid input; cancel import unchanged; confirmed restore reload and progress summary PASS');
+ await pc.close();
+ const mp=await visit({width:390,height:844},'file://'+preview);
+ assert.equal(await mp.p.locator('#uji').isVisible(),false);
+ assert.equal(await mp.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await mp.p.evaluate(()=>document.querySelectorAll('#body img').forEach(img=>img.loading='eager'));
+ await mp.p.waitForFunction(()=>[...document.querySelectorAll('#body img')].every(img=>img.complete&&img.naturalWidth===480));
+ await mp.p.locator('#body').screenshot({path:'/mnt/data/Serambi_Homepage_Mobile.png',timeout:60000});
+ console.log('Standalone file://, mobile viewport, GLB and assets loaded, real time default, no overflow');
+ assert.deepEqual(errors,[]);
+ await mp.pc.close();await browser.close();console.log('PASS: no pageerrors');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

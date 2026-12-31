@@ -16,7 +16,7 @@ function mock(page,extra={}){
 }
 (async()=>{
  const {ctx,ids}=mock("ibadah");const S=ctx.Serambi;let d=S.today();
- ids.prayerTasks.children[0].children[0].checked=true;ids.prayerTasks.children[0].children[0].onchange();ids.qDone.onclick();assert.equal(ids.dailyProgress.textContent,"30%");
+ S.day(d).tasks.Subuh=true;S.day(d).qRead=20;S.save();assert.equal(S.progress(S.state.days[d]),30);
  const q=mock("quran");assert.equal(q.ids.qRead.value,20);q.ids.juzGrid.children[0].onclick();assert.match(q.ids.qtext.textContent,/1 dari 30/);
  const v=S.normalize({days:{[d]:{tasks:{Puasa:true},journal:"uji"}},juz:5,dz:2});assert.equal(v.juz.length,5);assert.throws(()=>S.normalize({days:{bad:{}},juz:0,dz:0}));assert.throws(()=>S.normalize({days:{},juz:[31],dz:0},true));
  const r=await S.schedule("2027-02");assert.equal(r.rows.length,1);const offline=mock("tentang",{offline:true});assert.equal((await offline.ctx.Serambi.schedule("2027-02")).rows.length,1);assert.equal((await offline.ctx.Serambi.schedule("2027-03")).rows.length,0);
