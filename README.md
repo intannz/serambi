@@ -5,7 +5,7 @@
 ## Fitur
 - Beranda: kampung real-time Three.js, kamera tetap, delapan fase cahaya, aktivitas warga, azan Maghrib dan takbir malam Idulfitri.
 - Jadwal salat bulanan berdasarkan kota, dengan cache offline.
-- Ibadah harian, target tilawah, khatam, kumpulan doa, dzikir dan tasbih digital.
+- Ibadah harian dengan target yang dapat disesuaikan, riwayat, pertumbuhan bunga lily, apresiasi dan bekal ayat harian; target tilawah, khatam, kumpulan doa, dzikir dan tasbih digital.
 - Kalkulator zakat, kalender Ramadan, jurnal, pengaturan serta backup/restore JSON.
 - 11 halaman, tanpa akun atau database eksternal.
 
@@ -27,7 +27,9 @@ Catatan disimpan di browser melalui localStorage. Serambi tidak membutuhkan akun
 - `js/header07.js`: renderer real-time, pencahayaan, NPC, audio, kontrol waktu.
 - `js/world08.js`: navigasi collision-aware dan aturan makan Ramadan.
 - `js/calendar.js`: kalender KHGT dan manual.
-- `js/app.js`, `js/props.js`: fitur ibadah, penyimpanan lokal dan ilustrasi kartu (tidak diubah).
+- `js/app.js`, `js/props.js`: fitur ibadah, penyimpanan lokal dan ilustrasi kartu.
+- `js/universal-nav.js`, `css/universal-nav.css`: navigasi bersama dan tema adaptif.
+- `js/feature-editorial.js`, `css/feature-editorial.css`: jadwal salat dan tracker ibadah.
 - `preview/v0.7-header/`: checkpoint, GLB dan vendor Three.js r128.
 - `assets/`: identitas, font lokal, fallback aktual dan audio.
 - `tools/build_standalone.py`: build HTML khusus header tanpa server.
@@ -38,4 +40,4 @@ Lihat [ATTRIBUTION.md](ATTRIBUTION.md) untuk sumber dan lisensi aset serta [TEST
 Buka `jadwal.html` atau `ibadah.html` setelah ekstraksi ZIP. Jadwal pertama memerlukan internet; cache yang sesuai dapat dipakai offline. Catatan tersimpan lokal. Lihat [catatan preview dan QC](FEATURE-PREVIEW.md) untuk kompatibilitas backup dan keterbatasan browser file lokal.
 
 ### Tema dan navigasi
-Seluruh halaman memakai navbar Serambi yang sama. Klik ikon tema di samping suara untuk memilih Terang, Gelap, atau Otomatis. Otomatis mengikuti fase kampung pada beranda dan waktu salat kota pilihan pada halaman lain, menggunakan jadwal cache jika tersedia. Tanpa jadwal valid, batas waktu hanya dipakai untuk warna tampilan, bukan untuk menetapkan waktu salat. Pengaturan tema tetap tersimpan secara lokal. Suara hanya diputar di kampung; ikon suara halaman lain mengatur preferensi kampung. Browser dapat meminta interaksi untuk memutar suara.
+Seluruh halaman memakai navbar Serambi yang sama. Klik ikon tema pada navbar (di samping volume pada beranda) untuk memilih Terang, Gelap, atau Otomatis. Otomatis mengikuti fase kampung pada beranda dan waktu salat kota pilihan pada halaman lain, menggunakan jadwal cache jika tersedia. Tanpa jadwal valid, batas waktu hanya dipakai untuk warna tampilan, bukan untuk menetapkan waktu salat. Pengaturan tema tetap tersimpan secara lokal. Ikon volume hanya tersedia di beranda karena audio kampung hanya diputar di sana. Halaman lain memakai navbar yang sama tanpa ikon volume. Tidak ada pemilih tema tambahan di konten atau footer. Browser dapat meminta interaksi untuk memutar suara.

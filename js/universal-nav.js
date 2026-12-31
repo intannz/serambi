@@ -51,8 +51,8 @@ window.addEventListener("storage",e=>{if(e.key===key){pref=read(key,"auto");if(!
 window.addEventListener("serambi-city",()=>{rowKey="";fetchPhase();sync()});
 if(home&&$("phase")&&typeof MutationObserver!=="undefined")new MutationObserver(sync).observe($("phase"),{childList:true,characterData:true,subtree:true});
 sync();fetchPhase();setInterval(()=>{sync();fetchPhase()},15000);
-// Only the village plays sound; other pages can set the village preference.
-if(audio){
+// Audio control is available only on the village homepage.
+if(home&&audio){
  const original=home?audio.onclick:null;
  const renderAudio=on=>{audio.setAttribute("aria-pressed",String(on));audio.setAttribute("aria-label",on?"Matikan suara kampung":"Nyalakan suara kampung");if($("waves"))$("waves").style.display=on?"":"none";if($("mute"))$("mute").style.display=on?"none":""};
  let enabled=read(soundKey,"false")==="true";
