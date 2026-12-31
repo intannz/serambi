@@ -33,7 +33,19 @@ const verses=[
  {arabic:"لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",meaning:"Jangan kehilangan harapan akan rahmat Allah.",ref:"QS. Az-Zumar: 53 (penggalan)",url:"https://quran.com/id/39/53",reflection:"Jika pernah terlewat, selalu ada kesempatan untuk kembali memulai."}
 ];
 function verseAt(date){const n=Math.floor(Date.parse(date)/86400000);return verses[((n%verses.length)+verses.length)%verses.length]}
-window.SerambiFeatures={nextPrayer,flowerStage,monday,verseAt};
+// A 24-hour time axis, with a schematic daytime arc and a separate night track.
+function solarPosition(row,elapsed){
+ if(!row)return null;
+ const start=app.minutes(row.subuh)*60,end=app.minutes(row.maghrib)*60;
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return null;
+ const x=t=>4+92*t/86400, y=t=>82-66*Math.sin(Math.PI*(t-start)/(end-start));
+ const daytime=elapsed>=start&&elapsed<end;
+ const day=Array.from({length:101},(_,i)=>{const t=start+(end-start)*i/100;return (i?"L":"M")+(x(t)*10).toFixed(4)+" "+y(t).toFixed(4)}).join(" ");
+ const night="M40 82 H"+x(start)*10+" M"+x(end)*10+" 82 H960";
+ const ticks=app.prayers.map(k=>{const t=app.minutes(row[k])*60,px=x(t)*10;return "M"+px+" 86 V95"}).join(" ");
+ return {x:x(Math.max(0,Math.min(86400,elapsed))),y:daytime?y(elapsed):82,daytime,day,night,ticks};
+}
+window.SerambiFeatures={nextPrayer,flowerStage,monday,verseAt,solarPosition};
 if(page==="jadwal"){
  let request=0,monthRequest=0,daySeen=app.today(),nextRow=null,source="",nextFetch="",renderKey="";
  const city=$("featureCity"),month=$("featureMonth");
@@ -41,7 +53,7 @@ if(page==="jadwal"){
  const status=res=>res.rows.length?(res.cached?"Jadwal cache MyQuran · offline":"Sumber: MyQuran"):"Jadwal belum tersedia. Sambungkan internet dan coba lagi.";
  function drawToday(){
   const date=app.today(),elapsed=seconds(),info=nextPrayer(liveRow,nextRow,elapsed);
-  $("scheduleDate").textContent=dateText(date);$("localClock").textContent=hhmmss(elapsed)+" WIB · waktu setempat";
+  $("scheduleDate").textContent=dateText(date);$("localClock").textContent=hhmmss(elapsed)+" "+({7:"WIB",8:"WITA",9:"WIT"}[app.city().zone]||"waktu setempat")+" · waktu setempat";
   $("nextPrayer").textContent=info?labels[info.next]:"—";
   $("nextPrayerDetail").textContent=info?(info.tomorrow?"Besok · "+(info.time||"jadwal besok belum tersedia"):"Hari ini · "+info.time):"Jadwal belum tersedia";
   $("prayerCountdown").textContent=info&&info.left!==null?hhmmss(info.left):"--:--:--";
@@ -56,8 +68,15 @@ if(page==="jadwal"){
    $("imsakToday").textContent="Imsak Ramadan hari ini: "+(liveRow?.imsak||"—");
    $("solarLabels").replaceChildren(...app.prayers.map((k,i)=>{const el=element("div",labels[i]);el.append(element("span",liveRow?.[k]||"—"));return el}));
   }
-  const sun=$("solarSun");sun.hidden=!liveRow||elapsed<app.minutes(liveRow.subuh)*60||elapsed>app.minutes(liveRow.maghrib)*60;
-  if(liveRow){const start=app.minutes(liveRow.subuh)*60,end=app.minutes(liveRow.maghrib)*60;const f=Math.max(0,Math.min(1,(elapsed-start)/(end-start)));sun.style.left=(f*100)+"%";sun.style.bottom=(Math.sin(Math.PI*f)*91)+"%";}
+  const sun=$("solarSun"),position=solarPosition(liveRow,elapsed);
+  sun.hidden=!position;
+  if(position){
+   sun.style.left=position.x+"%";sun.style.top=position.y+"%";sun.dataset.night=String(!position.daytime);
+   $("solarDay")?.setAttribute("d",position.day);$("solarNight")?.setAttribute("d",position.night);$("solarTicks")?.setAttribute("d",position.ticks);
+   $("solarNote").textContent="Sekarang "+hhmmss(elapsed).slice(0,5)+" · "+(info?.active<0?"Sebelum Subuh":labels[info?.active]||"Waktu setempat")+" · ilustrasi fase, bukan posisi astronomis.";
+  }else{
+   $("solarDay")?.setAttribute("d","");$("solarNight")?.setAttribute("d","");$("solarTicks")?.setAttribute("d","");$("solarNote").textContent="Lintasan menunggu jadwal aktual.";
+  }
   window.SerambiTheme?.sync();
  }
  async function fetchToday(){
@@ -119,7 +138,7 @@ if(page==="ibadah"){
   $("trackerGroups").replaceChildren(...sections.map(group=>{
    const section=element("section",undefined,"feature-panel tracker-group");section.append(element("h3",group.name));
    for(const k of group.items){
-    const excused=!!d?.excused?.includes(k),auto=k==="Tilawah"&&!!d&&d.qRead>=d.qTarget;
+    const excused=!!d?.excused?.includes(k),auto=k==="Tilawah"&&!!d&&(d.qRead>=d.qTarget||(d.qAyat?.length||0)>=(d.qAyatTarget||20));
     const row=element("div",undefined,"tracker-row"+(excused?" excused":"")),lbl=element("label"),cb=element("input");cb.type="checkbox";cb.checked=app.taskDone(d,k);cb.disabled=excused||auto;
     const name=element("span",label(k)+(auto?" · target tercapai":""));lbl.append(cb,name);
     cb.onchange=()=>{const record=activate(selected);record.tasks[k]=cb.checked;app.save();drawSummary();drawHistory()};

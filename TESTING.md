@@ -39,3 +39,14 @@ Instal Playwright/Chromium di lingkungan pengujian. Atur `CHROMIUM_PATH` jika di
 - Aset hari besar: WebP RGBA (alpha 0–255), total sekitar 96 KB. Hasil resize dari tiga PNG transparan asli.
 - Belum lulus/tersedia: Chromium lokal wrapper ada tetapi binary /usr/lib/chromium/chromium tidak ada; screenshot aktual desktop/mobile, WebGL, pemutaran audio, interaksi sentuh, install service worker dan uji offline browser end-to-end belum dapat dilaksanakan. Preview offline dibuat dan referensi lokal diperiksa; file:// storage lintas halaman bergantung pada browser. Reader memerlukan internet untuk bacaan baru. Tidak mengubah header renderer atau melakukan deploy manual.
 - Jejak dzikir lama yang belum pernah disimpan per ketukan tidak bisa direkonstruksi secara lengkap. Data manual lama tetap dihormati; kalender agenda KHGT memiliki cakupan 16 Juni 2026–24 Mei 2028.
+
+
+## Final Polish — 1 Januari 2027
+
+Baseline main `262172cde386a69d690451ba1156b83412f4d42e`. Tidak ada backend/akun baru; permintaan API langsung dari browser. Data lokal, kartu dan aset lama dipertahankan.
+
+- **Lulus lokal (Node/VM):** calendar, logic, devotion, features, final, homepage-logic, landscape-seam, navigation, universal-nav, tasbih-model, polish. Semua JS diperiksa sintaks. Fixture menguji jadwal lokal dan cache, indikator Subuh/Maghrib dan tengah malam, penanda ayat tanpa hitung ganda, pemisahan halaman manual, 5 mode, pagination, tafsir satu ayat, media element tiruan (queue/jeda/iframe), jurnal tambah/baca/edit metadata/hapus/favorit/filter, migrasi/backup, tiga tema dan 10 route.
+- **Geometri:** Three.js raycast desktop/portrait dan tasbih GLB berjalan tanpa renderer. Telinga NPC dihentikan pada sumber mesh; gamis tetap memakai pose duduk terpisah tanpa mesh celana; belum ada inspeksi visual seluruh animasi.
+- **Verifikasi sumber:** dokumentasi MyQuran v2 https://api.myquran.com/v2/doc; EQuran v2 https://equran.id/apidev/v2 (data ayat, audioFull, tafsir); kalender KHGT resmi https://khgt.muhammadiyah.or.id/kalendar-hijriah?year=1448 dan https://khgt.muhammadiyah.or.id/kalendar-hijriah?year=1449 (awal Ramadan 8 Februari 2027 dan 28 Januari 2028 cocok).
+- **Keterbatasan:** Chromium lokal tidak mempunyai /usr/lib/chromium/chromium; tes visual Playwright, WebGL aktual, viewport mobile nyata, dan playback/lock screen perangkat tidak bisa diklaim lulus dari tes lokal. Media Session dan navigasi persisten telah diimplementasikan, diuji dengan objek audio/DOM mock, namun membutuhkan validasi browser nyata. Sumber CORS/media streaming aktual belum dibuktikan oleh unit test. Mode file:// tidak menjamin storage lintas halaman atau audio persisten. Cetak halaman offline hanya memuat data API bila jaringan atau cache tersedia. 
+- Kalender tetap mencantumkan Ayyamul Bidh Ramadan sebagai agenda dalam Ramadan; arsip puasa memakai panjang bulan yang sebenarnya. Tidak mengubah KHGT data bulan.

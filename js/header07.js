@@ -187,9 +187,9 @@ function actor(n,t){let s=n.s,walking=["walk","run","play"].includes(n.action),s
  // Rounded figurine, not pixels. All visible body parts are real meshes.
  part("sphere",0,torso,0,.24,.33,.16,n.shirt);
  part("sphere",0,head,0,.19,.22,.18,n.skin);
- if(n.hijab){part("sphere",0,head+.038,-.065,.207,.226,.174,n.scarf);part("sphere",0,head-.16,-.09,.218,.24,.155,n.scarf);part("sphere",0,head-.27,.025,.212,.12,.16,n.scarf)}
+ if(n.hijab){part("sphere",0,head+.043,-.055,.216,.233,.187,n.scarf);part("sphere",0,head-.16,-.09,.218,.24,.155,n.scarf);part("sphere",0,head-.27,.025,.212,.12,.16,n.scarf)}
  else {part("sphere",0,head+.13,-.021,.197,.115,.18,HAIR);if(n.hat)part("cyl",0,head+.19,0,.20,.13,.20,n.elder?WHITE:HAIR)}
- for(let a of [-1,1]){part("sphere",a*.18,head-.013,0,.038,.053,.037,n.skin);part("sphere",a*.065,head+.014,.166,.024,.018,.014,WHITE);part("sphere",a*.065,head+.013,.177,.012,.013,.009,HAIR)}
+ for(let a of [-1,1]){if(!n.hijab)part("sphere",a*.18,head-.013,0,.038,.053,.037,n.skin);part("sphere",a*.065,head+.014,.166,.024,.018,.014,WHITE);part("sphere",a*.065,head+.013,.177,.012,.013,.009,HAIR)}
  part("sphere",0,head-.044,.177,.032,.038,.026,n.skin);part("box",0,torso+.09,.151,.12,.075,.018,n.kid?WHITE:n.shirt);if(!n.kid&&n.i%4===0)part("box",0,torso-.12,.154,.13,.095,.02,WHITE);
  if(n.woman){
   // Seated garment is a separate pose. No trouser/leg geometry can poke through the gamis.
@@ -395,14 +395,14 @@ function showFallback(s){let label=$("loading");if(!label){label=document.create
 const ASSETS={azan:"assets/azan.mp3",takbir:"assets/takbir.mp3",pagi:"assets/pagi.mp3",pasar:"assets/pasar.mp3",malam:"assets/malam.mp3",fallback:"assets/header08/fallback.webp"};
 const aud={amb:new Audio(),azan:new Audio(ASSETS.azan),takbir:new Audio(ASSETS.takbir)};aud.amb.loop=true;aud.amb.volume=.28;aud.azan.volume=.82;aud.takbir.volume=.64;
 function stopPrayer(){eidPlaying=false;aud.azan.pause();aud.azan.currentTime=0;aud.takbir.pause();aud.takbir.currentTime=0}
-function playAzan(){if(!audioOn)return;aud.takbir.pause();aud.azan.pause();aud.azan.currentTime=0;aud.azan.play().then(()=>{state.azanCount++}).catch(()=>setError("Browser belum mengizinkan pemutaran audio."))}
+function playAzan(){if(!audioOn)return;window.SerambiAudio?.pauseForPrayer?.();aud.takbir.pause();aud.azan.pause();aud.azan.currentTime=0;aud.azan.play().then(()=>{state.azanCount++}).catch(()=>setError("Browser belum mengizinkan pemutaran audio."))}
 let eidPlaying=false;
-function updateAudio(old){if(!audioOn)return;let name=[0,6,7].includes(currentPhase)?"malam":currentPhase===4?"pasar":"pagi";if(name!==ambientName){ambientName=name;aud.amb.src=ASSETS[name];aud.amb.play().catch(()=>{})}if(isEid()){if(!eidPlaying){eidPlaying=true;aud.azan.pause();aud.takbir.currentTime=0;aud.takbir.play().catch(()=>{eidPlaying=false})}}else{eidPlaying=false;if(!aud.takbir.paused){aud.takbir.pause();aud.takbir.currentTime=0}}}
+function updateAudio(old){if(!audioOn)return;let name=[0,6,7].includes(currentPhase)?"malam":currentPhase===4?"pasar":"pagi";if(name!==ambientName){ambientName=name;aud.amb.src=ASSETS[name];aud.amb.play().catch(()=>{})}if(isEid()){if(!eidPlaying){eidPlaying=true;window.SerambiAudio?.pauseForPrayer?.();aud.azan.pause();aud.takbir.currentTime=0;aud.takbir.play().catch(()=>{eidPlaying=false})}}else{eidPlaying=false;if(!aud.takbir.paused){aud.takbir.pause();aud.takbir.currentTime=0}}}
 function setAudio(on){audioOn=on;state.sound=on;$("audio").setAttribute("aria-pressed",on);$("audio").setAttribute("aria-label",on?"Matikan suara":"Nyalakan suara");$("waves").style.display=on?"":"none";$("mute").style.display=on?"none":"";if(on){ambientName="";updateAudio();}else{aud.amb.pause();stopPrayer();ambientName=""}}
 function simSource(){return simFestival?"Simulasi Idulfitri":simRamadan?"Simulasi Ramadan":"Simulasi hari biasa"}
 function textUI(){let p=PH[currentPhase],ram=inRamadan(),night=isEid(),festival=dayFestival();
  const phaseName=!ram&&currentPhase===0?"Dini hari":p.name==="Ashar"?"Asar":p.name;
- $("greeting").textContent=night?"Malam Idulfitri":festival?"Idulfitri · "+phaseName:phaseName+(ram?" · Ramadan":"");
+ $("greeting").textContent=night?"Malam Idulfitri":festival?"Idulfitri · "+phaseName:phaseName+(ram?" | Ramadan":"");
  $("title").innerHTML=night?"Malam penuh<br>syukur.":festival&&currentPhase===2?"Hari<br>kemenangan.":p.title;
  $("description").textContent=night?"Kampung menyambut malam kemenangan dengan takbir.":festival&&currentPhase===2?"Warga menyambut pagi Idulfitri, salat Id dan bersilaturahmi.":!ram&&p.normal?p.normal:p.desc;
  $("clock").textContent=fmt(simTime);$("timeOut").textContent=fmt(simTime);$("time").value=Math.floor(simTime);$("phase").textContent=phaseName;

@@ -1,3 +1,11 @@
+# Final Polish — 1 Januari 2027
+
+- Hero: bayangan tulisan konsisten, label Ramadan satu baris dan jarak ringkas; fade compact dipertahankan. Telinga NPC berhijab disembunyikan.
+- Jadwal: lintasan 24 jam, matahari/bulan simbolis, waktu aktual dan jadwal terpilih.
+- Quran: mode baca/murottal/tafsir/penanda/progres, pagination, penanda unik, target ayat dan catatan halaman terpisah, antrean dan player persisten.
+- Zakat: kontras kartu estimasi tanpa mengganti palet terracotta. Kalender: agenda kronologis, kategori dan seleksi tanggal. Jurnal: CRUD, judul, suasana, favorit, filter dan autosave. Tentang: ruang antarbagian dan sumber.
+- Backup kompatibel v2, service worker cache baru, preview offline.
+
 # Changelog v0.8 Living World Update
 ## Perilaku
 - 30 NPC berperan individual; variasi berdasarkan tanggal dan interval tugas; bukan pergantian semua NPC serentak.

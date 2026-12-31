@@ -21,6 +21,10 @@ const checkboxRows=ids=>ids.trackerGroups.children.flatMap(s=>s.children.slice(1
  ids.featureCity.value='1219';ids.featureCity.change();await flush();assert.equal(JSON.parse(storage.get('serambi-v2')).settings.city,'1219');assert.equal(ids.todayStatus.textContent,'Sumber: MyQuran');
  const row=rows('2027-02')[9], tomorrow=rows('2027-02')[10];
  assert.equal(F.nextPrayer(row,tomorrow,19*3600+23*60).left,9*3600+12*60);assert.equal(F.nextPrayer(row,null,23*3600).left,null);assert.equal(F.nextPrayer(null,null,0),null);
+ const sub=4*3600+35*60,mag=18*3600+12*60;
+ for(const [sec,day] of [[0,false],[sub-1,false],[sub,true],[12*3600,true],[15*3600+15*60,true],[mag-1,true],[mag,false],[86399,false]]){const p=F.solarPosition(row,sec);assert.equal(p.daytime,day);assert.ok(Math.abs(p.x-(4+92*sec/86400))<1e-8);assert.ok(p.y>=16&&p.y<=82);if(!day)assert.equal(p.y,82)}
+ assert.equal(F.solarPosition(null,0),null);assert.equal(F.solarPosition(row,sub).y,82);
+
  time=Date.parse('2027-02-28T23:59:00+07:00');timers.find(x=>x.ms===1000).f();await flush();await flush();assert.equal(ids.nextPrayer.textContent,'Subuh');assert.equal(ids.prayerCountdown.textContent,'04:36:00');
  ids.themeToggle.click();ids.themeDark.click();assert.equal(ctx.document.body.dataset.theme,'dark');assert.equal(storage.get('serambi-home-theme'),'dark');
  let off=env('jadwal',{offline:true});await flush();assert.equal(off.ctx.document.body.dataset.theme,'dark');assert.match(off.ids.todayStatus.textContent,/cache/);off.ids.featureCity.value='0228';off.ids.featureCity.change();await flush();assert.equal(off.ids.prayerCountdown.textContent,'--:--:--');assert.match(off.ids.todayStatus.textContent,/belum tersedia/);

@@ -30,7 +30,7 @@ assert.match(css,/--serambi-clock-ink:#251e18/);
 assert.match(css,/--serambi-clock-ink:#fff/);
 assert.match(css,/--serambi-clock-rule:#302b2660/);
 assert.match(css,/--serambi-clock-rule:#ffffff66/);
-assert.match(css,/--serambi-clock-shadow:0 1px 2px/);
+assert.match(css,/--serambi-clock-shadow:0 2px 5px/);
 assert.match(css,/\.world-bottom\{\s*text-shadow:var\(--serambi-clock-shadow\);\s*color:var\(--serambi-clock-ink\);border-top-color:var\(--serambi-clock-rule\)/);
 assert.match(css,/\.world-bottom \.scroll\{color:var\(--serambi-clock-ink\)/);
 assert.match(css,/--serambi-fade-height:clamp\(78px,10svh,100px\)/);
