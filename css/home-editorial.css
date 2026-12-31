@@ -332,49 +332,53 @@ body[data-page=index] .home-footer img{display:block;width:139px;height:auto;obj
    untouched. Only this home's seam is painted inside the scene behind its UI. */
 body[data-page=index]{
   --serambi-page-surface:#f9ecd7;
-  --serambi-seam:var(--serambi-phase-seam,#303a43);
-  --serambi-fade-height:66px;
+  --serambi-seam:var(--serambi-page-surface);
+  --serambi-fade-height:clamp(190px,29svh,250px);
+  --serambi-clock-ink:#302b26;
+  --serambi-clock-rule:#302b2647;
+  --serambi-clock-shadow:none;
   /* Match the seam behind both layers to hide subpixel gaps. */
   background-color:var(--serambi-seam);
   --serambi-paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.9' d='M0 0h144v144H0z'/%3E%3C/svg%3E");
 }
 body[data-page=index][data-home-tone=dark]{
   --serambi-page-surface:#171e32;
-  --serambi-seam:var(--serambi-page-surface);
-  --serambi-fade-height:112px;
+  --serambi-clock-ink:#fff;
+  --serambi-clock-rule:#ffffff52;
+  --serambi-clock-shadow:0 1px 3px #07101b80;
 }
-/* Separate stacking context keeps the transition behind the clock/scroll link.
-   Light mode holds the darker seam behind white information; cream is reached
-   below the scene. The two gradients meet at the exact same color. */
+/* Fade the scene directly to the active page surface. Complete the fade
+   behind the existing clock so its theme-colored text stays readable. */
 body[data-page=index] #dunia{isolation:isolate}
 body[data-page=index] #dunia::after{
   content:"";position:absolute;inset:auto 0 0;height:var(--serambi-fade-height);
   z-index:2;pointer-events:none;
-  background:linear-gradient(to bottom,transparent 0%,var(--serambi-seam) calc(100% - 6px),var(--serambi-seam) 100%);
+  background:linear-gradient(to bottom,transparent 0%,var(--serambi-seam) calc(100% - 94px),var(--serambi-seam) 100%);
 }
 body[data-page=index] #dunia .world-bottom,
 body[data-page=index] #dunia .hero-copy{z-index:3}
 body[data-page=index] #dunia .toast{z-index:4}
 body[data-page=index] #dunia .world-bottom{
-  text-shadow:0 1px 3px #07101be6,0 3px 10px #07101ba8;
-  color:#fff;border-top-color:#ffffff52;
+  text-shadow:var(--serambi-clock-shadow);
+  color:var(--serambi-clock-ink);border-top-color:var(--serambi-clock-rule);
 }
 body[data-page=index] #dunia .world-bottom .moment small,
 body[data-page=index] #dunia .world-bottom .next,
-body[data-page=index] #dunia .world-bottom .scroll{color:#fff;text-shadow:inherit}
-body[data-page=index] #dunia .world-bottom .scroll:hover{color:#fff}
+body[data-page=index] #dunia .world-bottom .scroll{color:var(--serambi-clock-ink);text-shadow:inherit}
+body[data-page=index] #dunia .world-bottom .scroll:hover{color:var(--serambi-clock-ink)}
 #body.editorial-home,#body.editorial-home[data-theme=dark]{
   --body-start:var(--serambi-page-surface);
   position:relative;z-index:1;isolation:isolate;
   /* Overlap the solid seam; prevent a fractional-pixel gap at any DPR. */
   margin-top:-3px;padding-top:3px;
 }
-/* A short clean fade into the paper, followed by subtle ambient hue. The
-   texture never sits over the white header UI or text. */
+/* The body starts with the same solid pigment, not a second phase-color
+   transition. The short same-color mask only keeps the ambient pigments
+   away from the first few pixels of the join. */
 #body.editorial-home{
   --home-ink:#2e2932;--home-quiet:#514954;--accent:#9a3930;
   background:
-   linear-gradient(180deg,var(--serambi-seam) 0px 6px,var(--serambi-page-surface) 94px,transparent 168px),
+   linear-gradient(180deg,var(--serambi-page-surface) 0px 12px,transparent 100px),
    radial-gradient(ellipse 75% 460px at 8% 470px,#d99b4350,transparent 100%),
    radial-gradient(ellipse 70% 620px at 100% 44%,#8eb9be50,transparent 100%),
    radial-gradient(ellipse 78% 700px at 0% 83%,#ba9bca42,transparent 100%),
@@ -383,7 +387,7 @@ body[data-page=index] #dunia .world-bottom .scroll:hover{color:#fff}
 #body.editorial-home[data-theme=dark]{
   --home-ink:#fff;--home-quiet:#e0e5ef;--accent:#f8cf52;--label:#f8cf52;
   background:
-   linear-gradient(180deg,var(--serambi-page-surface) 0px 6px,transparent 170px),
+   linear-gradient(180deg,var(--serambi-page-surface) 0px 12px,transparent 100px),
    radial-gradient(ellipse 75% 540px at 95% 520px,#74539b55,transparent 100%),
    radial-gradient(ellipse 80% 700px at 3% 48%,#316b9855,transparent 100%),
    radial-gradient(ellipse 82% 780px at 100% 88%,#9b4e5750,transparent 100%),
