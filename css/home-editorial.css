@@ -334,6 +334,8 @@ body[data-page=index]{
   --serambi-page-surface:#f9ecd7;
   --serambi-seam:var(--serambi-phase-seam,#303a43);
   --serambi-fade-height:66px;
+  /* Match the seam behind both layers to hide subpixel gaps. */
+  background-color:var(--serambi-seam);
   --serambi-paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.9' d='M0 0h144v144H0z'/%3E%3C/svg%3E");
 }
 body[data-page=index][data-home-tone=dark]{
@@ -355,7 +357,7 @@ body[data-page=index] #dunia .hero-copy{z-index:3}
 body[data-page=index] #dunia .toast{z-index:4}
 body[data-page=index] #dunia .world-bottom{
   text-shadow:0 1px 3px #07101be6,0 3px 10px #07101ba8;
-  color:#fff;border-top-color:#ffffff80;
+  color:#fff;border-top-color:transparent;
 }
 body[data-page=index] #dunia .world-bottom .moment small,
 body[data-page=index] #dunia .world-bottom .next,
