@@ -333,27 +333,40 @@ body[data-page=index] .home-footer img{display:block;width:139px;height:auto;obj
 body[data-page=index]{
   --serambi-page-surface:#f9ecd7;
   --serambi-seam:var(--serambi-page-surface);
-  --serambi-fade-height:clamp(190px,29svh,250px);
-  --serambi-clock-ink:#302b26;
-  --serambi-clock-rule:#302b2647;
-  --serambi-clock-shadow:none;
+  --serambi-fade-height:clamp(78px,10svh,100px);
+  --serambi-clock-ink:#fff;
+  --serambi-clock-rule:#ffffff66;
+  --serambi-clock-shadow:0 1px 2px #101522,0 2px 5px #101522cc,0 0 12px #10152299;
   /* Match the seam behind both layers to hide subpixel gaps. */
   background-color:var(--serambi-seam);
   --serambi-paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' seed='23' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.9' d='M0 0h144v144H0z'/%3E%3C/svg%3E");
 }
 body[data-page=index][data-home-tone=dark]{
   --serambi-page-surface:#171e32;
-  --serambi-clock-ink:#fff;
-  --serambi-clock-rule:#ffffff52;
-  --serambi-clock-shadow:0 1px 3px #07101b80;
 }
-/* Fade the scene directly to the active page surface. Complete the fade
-   behind the existing clock so its theme-colored text stays readable. */
+/* Daylight and a light body can support dark type, without a solid panel. */
+body[data-page=index][data-home-tone=light][data-home-lighting=bright]{
+  --serambi-clock-ink:#251e18;
+  --serambi-clock-rule:#302b2660;
+  --serambi-clock-shadow:0 0 2px #fff5de,0 1px 5px #fff5ded9,0 0 10px #fff5de99;
+}
+/* Preserve the illustration behind the clock. Only the last few pixels
+   of the scene become the exact page pigment. */
 body[data-page=index] #dunia{isolation:isolate}
 body[data-page=index] #dunia::after{
   content:"";position:absolute;inset:auto 0 0;height:var(--serambi-fade-height);
   z-index:2;pointer-events:none;
-  background:linear-gradient(to bottom,transparent 0%,var(--serambi-seam) calc(100% - 94px),var(--serambi-seam) 100%);
+  background:linear-gradient(to bottom,transparent 18%,var(--serambi-seam) calc(100% - 5px),var(--serambi-seam) 100%);
+  background:linear-gradient(to bottom,transparent 0%,color-mix(in srgb,var(--serambi-seam) 10%,transparent) 38%,color-mix(in srgb,var(--serambi-seam) 52%,transparent) 76%,var(--serambi-seam) calc(100% - 5px),var(--serambi-seam) 100%);
+}
+/* Preserve the top hero shade while revealing daytime scenery at the foot. */
+body[data-page=index][data-home-tone=light][data-home-lighting=bright] #dunia .shade{
+  background:linear-gradient(180deg,#10192982 0%,#11192a30 15%,transparent 34%,transparent 82%,#0f19252b 100%),linear-gradient(90deg,#121a3066,transparent 53%);
+}
+/* The static fallback is always a darker Maghrib illustration. */
+body[data-page=index] #dunia:has(#render[style*="background-image"]) .world-bottom{
+  --serambi-clock-ink:#fff;--serambi-clock-rule:#ffffff66;
+  --serambi-clock-shadow:0 1px 2px #101522,0 2px 5px #101522cc,0 0 12px #10152299;
 }
 body[data-page=index] #dunia .world-bottom,
 body[data-page=index] #dunia .hero-copy{z-index:3}
@@ -403,8 +416,8 @@ body[data-page=index] #dunia .world-bottom .scroll:hover{color:var(--serambi-clo
 #body.editorial-home[data-theme=dark]::before{
   inset:75px 0 0;opacity:.14;mix-blend-mode:soft-light;
 }
-#body .home-wrap{position:relative;z-index:1;padding-top:clamp(105px,9vw,138px)}
-#body[data-theme=dark] .home-wrap{padding-top:clamp(46px,6vw,80px)}
+#body .home-wrap{position:relative;z-index:1;padding-top:clamp(42px,4.6vw,64px)}
+#body[data-theme=dark] .home-wrap{padding-top:clamp(42px,4.6vw,64px)}
 #body[data-theme=dark] .home-date,#body[data-theme=dark] .source-caption{color:var(--home-quiet)}
 #body[data-theme=dark] .home-intro h2,#body[data-theme=dark] .home-section-title h2{color:#fff}
 /* Material accents: woven fine lines on the rug card, paper on reading
@@ -494,10 +507,11 @@ body[data-page=index] #dunia .world-bottom .scroll:hover{color:var(--serambi-clo
 #body .today-summary .home-textlink{color:#49312a;margin-top:auto;font-weight:500}
 #body .calendar-summary .home-textlink:focus-visible{outline-color:#ffd98d}
 @media(max-width:800px){
-  body[data-page=index]{--serambi-fade-height:52px}
-  body[data-page=index][data-home-tone=dark]{--serambi-fade-height:88px}
-  #body .home-wrap{padding-top:110px}
-  #body[data-theme=dark] .home-wrap{padding-top:42px}
+  body[data-page=index]{--serambi-fade-height:76px}
+  body[data-page=index][data-home-tone=light][data-home-lighting=bright] #dunia .shade{
+    background:linear-gradient(180deg,#12182d91,transparent 46%,transparent 82%,#101a292b);
+  }
+  #body .home-wrap,#body[data-theme=dark] .home-wrap{padding-top:32px}
   #body .home-overview{grid-template-columns:1fr;gap:13px}
   #body .home-overview>.calendar-summary,#body .home-overview>.today-summary{padding:24px!important;min-height:0}
   #body .calendar-summary .overview-label{margin-bottom:16px}

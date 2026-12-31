@@ -22,6 +22,8 @@
     if(root.dataset.theme!==theme)root.dataset.theme=theme;
     // Share only the presentation palette; never modify the village renderer or its time.
     if(document.body.dataset.homeTone!==theme)document.body.dataset.homeTone=theme;
+    const lighting=current==="Pagi"||current==="Dzuhur"?"bright":"dim";
+    if(document.body.dataset.homeLighting!==lighting)document.body.dataset.homeLighting=lighting;
     if(document.body.style.getPropertyValue("--serambi-phase-seam")!==seam)document.body.style.setProperty("--serambi-phase-seam",seam);
     if(root.style.getPropertyValue("--bridge")!==seam)root.style.setProperty("--bridge",seam);
     if(root.style.getPropertyValue("--phase-haze")!==haze)root.style.setProperty("--phase-haze",haze);

@@ -35,7 +35,7 @@ function env(){
  ids.phase.textContent="Isya";observers.at(-1)();assert.equal(ids.body.dataset.theme,"light");
  ids.themeAuto.click();assert.equal(ids.body.dataset.theme,"dark");assert.equal(storage.get("serambi-home-theme"),"auto");
  for(const [phase,theme] of [["Sahur","dark"],["Subuh","light"],["Pagi","light"],["Dzuhur","light"],["Asar","light"],["Maghrib","dark"],["Isya","dark"],["Larut malam","dark"]]){
-  ids.phase.textContent=phase;observers.at(-1)();assert.equal(ids.body.dataset.theme,theme,phase);
+  ids.phase.textContent=phase;observers.at(-1)();assert.equal(ids.body.dataset.theme,theme,phase);assert.equal(ctx.document.body.dataset.homeLighting,["Pagi","Dzuhur"].includes(phase)?"bright":"dim",phase);
  }
  ids.homeExport.click();assert.match(downloadName,/serambi-backup-\d{4}-\d{2}-\d{2}\.json/);
  const data=JSON.parse(await blob.text());assert.equal(data.version,2);assert.equal(data.app,"serambi");
