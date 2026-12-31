@@ -90,9 +90,34 @@ const HOUSE_SPECS=[[10.9,5.0,-.10,1.1],[-12.6,-5.0,.2,.88],[-14.0,-13.5,.13,.92]
 const treeClear=(x,z,r)=>HOUSE_SPECS.every(([hx,hz,a,s])=>{let dx=x-hx,dz=z-hz,c=Math.cos(a),q=Math.sin(a),u=dx*c-dz*q,v=dx*q+dz*c;return Math.abs(u)>3.3*s+r||Math.abs(v)>3.9*s+r})&&(Math.abs(x-3.3)>5+r||Math.abs(z+17.2)>5+r);
 const treeSites=[];function safeTree(fn, x,z,s,r){const radius=r*s;for(let dist of [0,2,4,6,8,10,12])for(let i=0;i<(dist?12:1);i++){let a=i*Math.PI/6,px=x+Math.cos(a)*dist,pz=z+Math.sin(a)*dist;if(Math.abs(px)>25||pz<-30||pz>18||Math.abs(px-roadX(pz))<2.6+radius||!treeClear(px,pz,radius)||treeSites.some(t=>Math.hypot(t.x-px,t.z-pz)<(t.r+radius)*.8)||px>-12-radius&&px<-2+radius&&pz>1-radius&&pz<9+radius||px>2-radius&&px<8+radius&&pz>-8-radius&&pz<13.8+radius)continue;treeSites.push({x:px,z:pz,r:radius});circleObstacle("tree"+treeSites.length,px,pz,.30*s);fn(px,pz,s);return true}return false}
 state.treeSites=treeSites;state.treeClear=treeClear;
-function landscape(){let ground=mesh(staticRoot,G("ground",()=>new T.PlaneGeometry(94,94)),groundMat,0,-.03,-6,1,1,1,false,true);ground.rotation.x=-Math.PI/2;road();const dirt=M("court-dirt","#b7a882",.97,{map:tex("stone")});patch(-7,5,8.6,7.7,dirt);patch(5,7.5,6.5,5.4,M("court-warm","#c9ae89"));patch(4.4,-12.3,10,5,M("mosque-court","#b7b5ab"));
- // Background mountains, kept colorful and soft with distance fog.
- for(let i=0;i<11;i++){mesh(staticRoot,G("hills",()=>new T.SphereGeometry(1,28,16)),M("hill"+(i%4),["#6a8f91","#7a93a9","#708c87","#8ea1ac"][i%4]),-52+i*11,range(-1.5,0),-35-rnd()*11,range(8,14),range(4,8),range(8,12),false,true)}
+// A continuous miniature landscape, flat throughout the navigable village.
+// Ridges vary in both axes; the same textured surface runs beneath them.
+function terrainHeight(x,z){
+ const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+ const back=smooth(27,39,-z),side=smooth(27,51,Math.abs(x)),edge=Math.max(back,side*.55);
+ const ridge=(center,width)=>Math.exp(-Math.pow((z-center)/width,2));
+ const near=(3.1+1.3*Math.sin(x*.081+.7)+.8*Math.sin(x*.193-1.3))*ridge(-46+5*Math.sin(x*.064),11);
+ const mid=(5.6+1.9*Math.sin(x*.052-1.2)+1.3*Math.sin(x*.127+.8))*ridge(-70+7*Math.sin(x*.049+1),14);
+ const far=(8.6+2.4*Math.sin(x*.043+2)+1.6*Math.sin(x*.104))*ridge(-99+8*Math.sin(x*.038-.9),20);
+ const shoulder=side*(1.4+.9*Math.sin(z*.10+x*.043)+.65*Math.sin(z*.19-x*.13));
+ const contour=.45*Math.sin(x*.32+z*.25)+.35*Math.cos(x*.21-z*.31);
+ return -.03+edge*Math.max(0,near+mid+far+shoulder+contour);
+}
+function terrainGeometry(){
+ const nx=128,nz=84,xMin=-160,zMin=-156,dx=2.5,dz=2.75;
+ const positions=[],colors=[],uv=[],indices=[],grass=lin("#84955e"),meadow=lin("#8b9a6d"),foothill=lin("#718e80"),mountain=lin("#7793a3");
+ for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){
+  const x=xMin+i*dx,z=zMin+j*dz,y=terrainHeight(x,z),distance=Math.max(0,-z-27,Math.abs(x)-27),t=clamp(distance/65,0,1);
+  const tone=grass.clone().lerp(meadow,clamp(distance/16,0,1)*(1-t)).lerp(foothill,clamp((distance-10)/35,0,1)).lerp(mountain,clamp((distance-42)/42,0,1));
+  const subtle=1+Math.min(1,distance/12)*(.045*Math.sin(x*.32+z*.21)+.035*Math.cos(x*.19-z*.27));tone.multiplyScalar(subtle);
+  positions.push(x,y,z);colors.push(tone.r,tone.g,tone.b);uv.push(.5+x/94,.5-(z+6)/94);
+  if(i<nx&&j<nz){const a=j*(nx+1)+i,b=a+nx+1;indices.push(a,b,a+1,a+1,b,b+1)}
+ }
+ const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(positions,3));g.setAttribute("color",new T.Float32BufferAttribute(colors,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingSphere();return g;
+}
+function landscape(){const terrainMat=groundMat.clone();terrainMat.color.setRGB(1,1,1);terrainMat.vertexColors=true;mesh(staticRoot,G("continuous-terrain",terrainGeometry),terrainMat,0,0,0,1,1,1,false,true);road();const dirt=M("court-dirt","#b7a882",.97,{map:tex("stone")});patch(-7,5,8.6,7.7,dirt);patch(5,7.5,6.5,5.4,M("court-warm","#c9ae89"));patch(4.4,-12.3,10,5,M("mosque-court","#b7b5ab"));
+ // Keep the established seed stream so houses, trees, props and NPCs do not shift.
+ for(let i=0;i<55;i++)rnd();
  // Court goalposts & stripes.
  const white=M("field-chalk","#f7e6c7");for(let a of [-10.8,-3.2])box(staticRoot,.045,.025,6.2,white,a,.038,5,false);for(let b of [2,8])box(staticRoot,7.6,.025,.045,white,-7,.038,b,false);box(staticRoot,.045,.025,6,white,-7,.038,5,false);let ring=mesh(staticRoot,G("courtRing",()=>new T.TorusGeometry(1,.025,6,40)),white,-7,.043,5);ring.rotation.x=-Math.PI/2;for(let x of [-10.95,-3.05]){for(let z of [4,6]){box(staticRoot,.11,1.3,.11,white,x,.65,z);circleObstacle("goal"+x+":"+z,x,z,.08)}box(staticRoot,.11,.11,2.1,white,x,1.3,5)}
  // A shaded bench, communal tables, market and lanes.
