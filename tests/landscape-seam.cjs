@@ -37,4 +37,5 @@ assert.match(css,/var\(--serambi-seam\) calc\(100% - 94px\),var\(--serambi-seam\
 assert.match(css,/margin-top:-3px;padding-top:3px/);
 assert.equal([...css.matchAll(/var\(--serambi-page-surface\) 0px 12px,transparent 100px/g)].length,2);
 assert.doesNotMatch(css,/--serambi-seam:var\(--serambi-phase-seam/);
+assert.match(css,/mask-image:linear-gradient\(to bottom,transparent 0px,#000 120px\)/);
 console.log(`PASS: continuous terrain ${p.count} vertices, ${g.index.count/3} triangles, height ${heightMin.toFixed(2)}–${heightMax.toFixed(2)}; flat village, desktop/portrait ray coverage, phase boundaries, seam CSS.`);

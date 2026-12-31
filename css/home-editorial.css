@@ -397,6 +397,8 @@ body[data-page=index] #dunia .world-bottom .scroll:hover{color:var(--serambi-clo
   content:"";position:absolute;inset:104px 0 0;height:auto;z-index:0;
   background:var(--serambi-paper-grain) repeat;
   background-size:144px 144px;opacity:.13;mix-blend-mode:multiply;pointer-events:none;
+  /* Fade in the paper grain instead of introducing a hard horizontal edge. */
+  mask-image:linear-gradient(to bottom,transparent 0px,#000 120px);
 }
 #body.editorial-home[data-theme=dark]::before{
   inset:75px 0 0;opacity:.14;mix-blend-mode:soft-light;
