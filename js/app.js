@@ -19,7 +19,7 @@ const defaultPlan=[...labels,"Tilawah","Dzikir Pagi","Dzikir Petang","Dzikir","P
 const allowedTask=k=>typeof k==="string"&&(worshipKeys.includes(k)||(/^Pribadi: [^\x00-\x1f]{1,60}$/u.test(k)&&!/[<>]/.test(k)));
 const cleanPlan=x=>Array.isArray(x)?[...new Set(x.filter(allowedTask))].slice(0,60):[];
 const emptyDay=()=>({tasks:{},qTarget:20,qRead:0,journal:""});
-const defaults=()=>({days:{},juz:[],completedKhatam:0,dz:0,dzTarget:33,settings:{city:"1301",...SerambiCalendar.KHGT}});
+const defaults=()=>({days:{},juz:[],completedKhatam:0,dz:0,dzTarget:33,dzHistory:[],doaFavorites:[],dzMode:"wood",dzReading:"local-dzikir-3",settings:{city:"1301",...SerambiCalendar.KHGT}});
 const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
 function normalize(v,strict=false){
  if(!plain(v)||!plain(v.days))throw Error("Format catatan tidak valid");
@@ -38,9 +38,15 @@ function normalize(v,strict=false){
  else throw Error("Data juz tidak valid");
  if(!Number.isSafeInteger(v.dz)||v.dz<0||v.dz>1000000)throw Error("Hitungan dzikir tidak valid");
  out.dz=v.dz;
- if(strict&&(!Number.isSafeInteger(v.completedKhatam)||v.completedKhatam<0||![33,100,1000].includes(v.dzTarget)||!plain(v.settings)))throw Error("Pengaturan tidak valid");
+ if(strict&&(!Number.isSafeInteger(v.completedKhatam)||v.completedKhatam<0||![33,99,100,1000].includes(v.dzTarget)||!plain(v.settings)))throw Error("Pengaturan tidak valid");
  out.completedKhatam=int(v.completedKhatam??0,0,1000000);
- out.dzTarget=[33,100,1000].includes(v.dzTarget)?v.dzTarget:33;
+ out.dzTarget=[33,99,100,1000].includes(v.dzTarget)?v.dzTarget:33;
+ const readingId=x=>typeof x==="string"&&/^(?:api-[0-9]+|local-(?:doa|dzikir)-[0-9]+)$/.test(x);
+ if(v.doaFavorites!==undefined){if(!Array.isArray(v.doaFavorites)||v.doaFavorites.length>1000||!v.doaFavorites.every(readingId))throw Error("Favorit tidak valid");out.doaFavorites=[...new Set(v.doaFavorites)]}
+ if(v.dzHistory!==undefined){if(!Array.isArray(v.dzHistory)||v.dzHistory.length>3650||!v.dzHistory.every(h=>plain(h)&&validDate(h.date)&&readingId(h.reading)&&typeof h.title==="string"&&h.title.length<=200&&[33,99,100,1000].includes(h.target)))throw Error("Riwayat dzikir tidak valid");out.dzHistory=v.dzHistory.map(h=>({date:h.date,reading:h.reading,title:h.title,target:h.target}))}
+ if(readingId(v.dzReading))out.dzReading=v.dzReading;
+ if(["wood","digital"].includes(v.dzMode))out.dzMode=v.dzMode;
+
  if(plain(v.settings)){
   const s=v.settings;if(strict&&s.calendarMode!==undefined&&!["khgt","manual"].includes(s.calendarMode))throw Error("Sumber kalender tidak valid");if(strict&&(!cities.some(c=>c.id===s.city)||!validDate(s.ramadanStart)||![29,30].includes(s.ramadanDays)||(s.eidDate!==""&&!validDate(s.eidDate))))throw Error("Pengaturan tanggal/kota tidak valid");
   if(cities.some(c=>c.id===s.city))out.settings.city=s.city;

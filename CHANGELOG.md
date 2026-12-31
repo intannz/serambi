@@ -26,3 +26,7 @@
 - feat: navbar monokrom sticky konsisten di 11 halaman; ikon tema otomatis, terang, gelap dan preferensi lintas halaman.
 - fix: palet fase Ashar/Asar sama pada tema otomatis beranda.
 - test: regresi tracker, jadwal, tema, backup, kalender dan navigasi.
+
+## Dzikir dan Doa
+- Dua model GLB asli, tasbih kayu berubah ungu per butir, kamera tetap, LCD dan tombol dinamis.
+- Halaman editorial ungu dan hijau, pencarian, kategori, favorit, riwayat, cache serta integrasi Ibadah Harian dan backup.

@@ -49,3 +49,8 @@ Teks Arab ayat diperiksa dengan halaman Quran.com; bagian Indonesia diberi label
 - QS. Ar-Ra'd: 28 (penggalan) — https://quran.com/id/guruh-petir/28
 - QS. Al-Baqarah: 153 — https://quran.com/id/sapi-betina/153
 - QS. Az-Zumar: 53 (penggalan) — https://quran.com/id/para-rombongan/53
+
+## Dzikir dan Doa
+- Model tasbih kayu dan digital, render transparan: geometri/material orisinal Serambi, dibuat dengan Blender; tidak memakai model pihak ketiga.
+- Bacaan daring: [EQuran.id Doa & Dzikir API](https://equran.id/apidev/doa), sumber per bacaan ditampilkan bila tersedia. Cache hanya lokal di peramban; bukan himpunan API yang dibundel.
+- Koleksi luring berasal dari halaman Doa/Dzikir Serambi sebelumnya; rujukan yang belum diverifikasi diberi penanda.

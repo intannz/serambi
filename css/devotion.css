@@ -1,0 +1,29 @@
+/* Distinct editorial surfaces. Scoped to the two new pages. */
+.feature-page[data-page=dzikir]{--paper:#f4e9f2;--cream:#fff8f5;--ink:#30223b;--muted:#665569;--edge:#d8c2d9;--accent:#63408e;--accent-ink:#573478;--hero-a:#322049;--hero-b:#6a4097;--hero-c:#ac6f9e;--highlight:#e7c29a;--shadow:0 18px 48px #4c305b24}
+.feature-page[data-page=doa]{--paper:#eaf0df;--cream:#fffaf0;--ink:#20382e;--muted:#506353;--edge:#c4d0b7;--accent:#285d46;--accent-ink:#285d46;--hero-a:#183d3a;--hero-b:#367757;--hero-c:#8b9e54;--highlight:#e8c67e;--shadow:0 18px 48px #253f2d21}
+.feature-page[data-page=dzikir][data-theme=dark]{--paper:#231b30;--cream:#352745;--ink:#fff;--muted:#e0d3e4;--edge:#5a486c;--accent:#7650a1;--accent-ink:#e3c6ff}
+.feature-page[data-page=doa][data-theme=dark]{--paper:#172722;--cream:#253a30;--ink:#fff;--muted:#d1dfcf;--edge:#536c58;--accent:#3c7358;--accent-ink:#bde3bc}
+.devotion-counter{display:grid;grid-template-columns:1.16fr 1fr;align-items:stretch;gap:clamp(20px,4vw,50px);padding:clamp(16px,2.5vw,32px)}
+.tasbih-visual{min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 40% 35%,#f3dfc5 0%,#d5b5d5 58%,#9472a5 100%);border-radius:8px;padding:12px;isolation:isolate}
+.tasbih-visual:before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.2;z-index:-1;pointer-events:none}
+.mode-switch{display:flex;gap:6px;position:relative;z-index:2;width:fit-content;background:#fff9f0b5;border:1px solid #fff8;border-radius:8px;padding:4px}
+.feature-page .mode-switch button{background:transparent;color:#4f315d;border:0;min-height:38px;padding:8px 17px}.feature-page .mode-switch button[aria-pressed=true]{background:#593978;color:white}
+#tasbihStage{width:100%;height:clamp(270px,34vw,420px);position:relative;isolation:isolate;cursor:pointer;touch-action:manipulation}
+#tasbihStage canvas,#tasbihStage img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;display:block}
+#tasbihStage [hidden]{display:none!important}.tasbih-visual .visual-caption{color:#3d2b48;text-align:center;font-size:12px;margin:4px 0 5px}
+.tasbih-controls{display:flex;flex-direction:column;gap:12px;min-width:0;padding:12px 0}
+.count-display{font-variant-numeric:tabular-nums;line-height:1;display:flex;align-items:baseline;gap:7px;color:var(--accent-ink)}
+.count-display strong{font-size:clamp(64px,8vw,108px);letter-spacing:-.08em;font-weight:500}.count-display span{font-size:22px}
+.feature-page progress{width:100%;height:8px;accent-color:var(--accent);border-radius:8px}
+.control-grid,.doa-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.5fr);gap:12px}.control-grid label,.doa-filters label{font-size:13px;color:var(--muted);display:block;min-width:0}
+.control-grid select,.doa-filters select,.doa-filters input{width:100%;margin:5px 0 0;min-height:44px}
+.feature-page .count-button{min-height:57px;font-size:18px}.feature-page button:disabled{opacity:.65;cursor:not-allowed}
+.reading-layout{display:grid;grid-template-columns:1.4fr .75fr;gap:22px}.reading-layout .feature-panel{min-width:0}
+.current-reading h2,.guide-panel h2{margin-bottom:18px}.reading-ar{font-family:"Traditional Arabic","Noto Naskh Arabic",Arial,sans-serif;font-size:clamp(24px,3.5vw,35px);line-height:2.05;text-align:right;color:var(--ink)!important;overflow-wrap:anywhere;padding:10px 0}.reading-latin{font-style:italic;margin:9px 0!important;line-height:1.55}.reading-meaning{line-height:1.65;color:var(--ink)!important;margin:8px 0!important}.guide-panel{background:linear-gradient(150deg,#50346f,#744975);color:white}.guide-panel p,.guide-panel a{color:#fff3ef!important;line-height:1.7}.guide-panel p+p{margin-top:15px}
+.feature-page small{color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.source-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;margin-top:14px;border-top:1px solid var(--edge);font-size:12px;color:var(--muted)}.source-controls>div{display:flex;gap:12px;flex-wrap:wrap}
+.history-list{padding:0;margin:0;list-style:none}.history-list li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--edge)}.history-list li:last-child{border-bottom:0}.history-list small{text-align:right}
+.doa-filters{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:end;margin-top:18px}
+.reading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.reading-card{background:var(--cream);border:1px solid var(--edge);box-shadow:var(--shadow);padding:clamp(18px,3vw,30px);border-radius:10px;min-width:0;display:flex;flex-direction:column}.reading-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.reading-head h3{font-size:25px}.reading-category{font-size:12px;color:var(--accent-ink);border-bottom:1px solid var(--edge);max-width:35%;overflow-wrap:anywhere}.reading-foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.reading-foot small{min-width:0}.reading-foot button{flex-shrink:0}.outline-btn[aria-pressed=true]{background:var(--accent)!important;color:white!important}.empty-reading{grid-column:1/-1;padding:30px 0}
+@media(max-width:800px){.devotion-counter,.reading-layout{grid-template-columns:1fr}.reading-grid{grid-template-columns:1fr}.doa-filters{grid-template-columns:1fr 1fr}.doa-filters label:first-child{grid-column:1/-1}#tasbihStage{height:clamp(270px,65vw,390px)}}
+@media(max-width:420px){.reading-head{display:block}.reading-category{display:inline-block;margin-top:9px;max-width:100%}.reading-foot{align-items:flex-start;flex-direction:column}.control-grid{grid-template-columns:1fr}.history-list li{flex-wrap:wrap}.history-list small{text-align:left}.tasbih-controls{padding:6px 0}.source-controls button{width:100%}}

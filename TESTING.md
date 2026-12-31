@@ -23,3 +23,10 @@ Tanggal pengujian: 30 Desember 2026. Browser Chromium headless dengan SwiftShade
 
 ## Menjalankan tes
 Instal Playwright/Chromium di lingkungan pengujian. Atur `CHROMIUM_PATH` jika diperlukan. Dari direktori repo, jalankan `python3 tools/build_standalone.py` untuk membuat HTML di folder induk, lalu `node tests/header-motion.cjs` dan `node tests/live-browser.cjs`. Buat direktori `qc/` dahulu bila belum ada. Untuk smoke test, jalankan local server port 8766. Tes mock API tidak memakai jadwal salat sungguhan.
+
+## Dzikir dan Doa
+- Node VM: penghitung, pergantian model, target, riwayat, reset, favorit, pencarian, cache API tiruan dan normalisasi backup lulus (`tests/devotion.cjs`).
+- Three.js GLTFLoader asli, renderer/DOM tiruan: dua model, 33 bahan unik, perubahan warna 0/1/33/34/reset, LCD, raycast tombol dan kamera statis lulus (`tests/tasbih-model.cjs`).
+- Regresi: Jadwal, Ibadah, kalender, backup, menu dan preferensi tema lintas halaman diuji dengan simulasi DOM. Beranda/Jadwal/Ibadah dipertahankan.
+- Dokumentasi kontrak EQuran.id diperiksa. Endpoint JSON langsung tidak dapat diakses saat pengujian, sehingga respons nyata, CORS dan kelengkapan data belum terverifikasi. UI menampilkan status cache/lokal; data koleksi lama yang belum memiliki rujukan ditandai.
+- Chromium lokal tidak memiliki binary executable, sehingga tangkapan layar aktual halaman, visual mobile, sentuhan layar nyata dan WebGL GPU belum teruji. Breakpoint CSS dan struktur navigasi diperiksa statis. Fallback gambar tidak berubah warna/LCD statis; angka pada panel tetap dinamis. Mode file:// dapat membatasi penyimpanan lintas halaman dan loading GLB; gunakan HTML standalone untuk aset tertanam atau server lokal opsional untuk fitur multipage.

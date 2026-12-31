@@ -3,7 +3,7 @@ import base64, mimetypes, re, sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 page=sys.argv[1]
-assert page in ('jadwal','ibadah')
+assert page in ('jadwal','ibadah','dzikir','doa')
 out=Path(sys.argv[2])
 html=(root/(page+'.html')).read_text()
 def data(p):
@@ -20,6 +20,13 @@ html=re.sub(r'<link rel="stylesheet" href="([^"]+)">',css,html)
 html=re.sub(r'((?:src|href)=")([^"]+\.(?:png|webp))"',lambda m:m[1]+data(root/m[2])+'"',html)
 scripts=[(root/m[1]).read_text() for m in re.finditer(r'<script defer src="([^"]+)"></script>',html)]
 html=re.sub(r'<script defer src="[^"]+"></script>','',html)
+if page=='dzikir':
+    import json
+    embedded={}
+    for mode,name in [('wood','Tasbih_Kayu_33'),('digital','Tasbih_Digital_Ungu')]:
+        p=root/'assets'/'dzikir'
+        embedded[mode]={'glb':base64.b64encode((p/(name+'.glb')).read_bytes()).decode(),'image':data(p/(name+'.webp'))}
+    scripts.insert(0,'window.SerambiTasbihEmbedded='+json.dumps(embedded)+';')
 html=html.replace('</body>','\n'.join('<script>'+s.replace('</script','<\\/script')+'</script>' for s in scripts)+'</body>')
 out.write_text(html)
 print(out, out.stat().st_size)
