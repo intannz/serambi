@@ -344,10 +344,10 @@ body[data-page=index]{
 body[data-page=index][data-home-tone=dark]{
   --serambi-page-surface:#171e32;
 }
-/* Daylight and a light body can support dark type, without a solid panel. */
+/* Daylight and a light body retains white type, without a solid panel. */
 body[data-page=index][data-home-tone=light][data-home-lighting=bright]{
-  --serambi-clock-ink:#251e18;
-  --serambi-clock-rule:#302b2660;
+  --serambi-clock-ink:#fff;
+  --serambi-clock-rule:#ffffff66;
   --serambi-clock-shadow:0 2px 5px rgba(0,0,0,.42),0 5px 18px rgba(0,0,0,.25);
 }
 /* Preserve the illustration behind the clock. Only the last few pixels
